@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUME Music — Transfer</title>
+<style>
+:root{color-scheme:dark;--a:#A78BFA;--b:#F472B6;--muted:#A1A1AA}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0C0716;color:#fff;font:16px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:48px 20px}
+body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 40% at 25% 20%,#a78bfa33,transparent),radial-gradient(35% 35% at 80% 70%,#f472b624,transparent);z-index:-1}
+main{width:100%;max-width:680px}
+h1{font-size:30px;letter-spacing:.18em;margin:0 0 4px;font-weight:700}
+p{color:var(--muted);margin:0 0 24px}
+.card{background:#ffffff0d;border:1px solid #ffffff17;border-radius:24px;padding:28px;backdrop-filter:blur(30px);margin-bottom:16px}
+input[type=text]{width:100%;font-size:34px;letter-spacing:.4em;text-align:center;padding:14px;border-radius:16px;border:1px solid #ffffff22;background:#0006;color:#fff}
+button{font:600 15px inherit;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;background:#ffffff17;color:#fff}
+button.primary{background:linear-gradient(120deg,var(--a),var(--b));color:#0C0716}
+#drop{border:2px dashed #ffffff30;text-align:center;padding:52px 20px;transition:.2s}
+#drop.over{border-color:var(--b);background:#f472b614}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.bar{height:6px;border-radius:9px;background:#ffffff17;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+li{list-style:none;padding:12px 0;border-top:1px solid #ffffff12}
+ul{padding:0;margin:12px 0 0}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.line span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.state{color:var(--muted);white-space:nowrap}
+.fail .state{color:#fda4af}
+.hidden{display:none}
+#error{color:#fda4af;min-height:24px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>LUME</h1>
+<p data-t="subtitle"></p>
+<section class="card" id="login">
+  <p data-t="enter"></p>
+  <input type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="off" autofocus>
+  <div class="row"><button class="primary" id="connect" data-t="connect"></button></div>
+  <div id="error" role="alert"></div>
+</section>
+<section id="upload" class="hidden">
+  <div class="card" id="drop">
+    <h2 data-t="drop"></h2>
+    <p data-t="formats"></p>
+    <div class="row">
+      <button class="primary" id="pickFiles" data-t="files"></button>
+      <button id="pickFolder" data-t="folder"></button>
+    </div>
+    <input type="file" id="files" multiple class="hidden">
+    <input type="file" id="folder" webkitdirectory class="hidden">
+  </div>
+  <div class="card">
+    <div class="line"><span id="summary"></span><span class="state" id="speed"></span></div>
+    <div class="bar"><i id="total"></i></div>
+    <div class="row"><button id="cancel" data-t="cancel"></button><button id="retry" data-t="retry"></button></div>
+    <ul id="list"></ul>
+  </div>
+</section>
+</main>
+<script>
+const TEXT={
+en:{subtitle:"Send music from this computer to your iPhone over Wi-Fi.",enter:"Enter the 6-digit code shown on the iPhone.",connect:"Connect",drop:"Drop music here",formats:"MP3, FLAC, WAV, AAC, M4A, ALAC, AIFF, OGG, OPUS, ZIP, LRC, M3U",files:"Choose files",folder:"Choose folder",cancel:"Cancel",retry:"Retry failed",queued:"Waiting",done:"Done",cancelled:"Cancelled",files_of:"{0} of {1} files",wrong_code:"Wrong code",locked:"Too many attempts. Restart Transfer on the iPhone.",expired:"Session expired",used:"This code was already used. Restart Transfer on the iPhone.",unsupported:"Unsupported format",not_audio:"Not an audio file",no_space:"Not enough space on the iPhone",too_large:"File is too large",empty:"Empty file",unauthorized:"Session ended",network:"Connection lost. Keep LUME open on the iPhone."},
+ru:{subtitle:"Отправьте музыку с компьютера на iPhone по Wi-Fi.",enter:"Введите 6-значный код с экрана iPhone.",connect:"Подключиться",drop:"Перетащите музыку сюда",formats:"MP3, FLAC, WAV, AAC, M4A, ALAC, AIFF, OGG, OPUS, ZIP, LRC, M3U",files:"Выбрать файлы",folder:"Выбрать папку",cancel:"Отмена",retry:"Повторить неудачные",queued:"В очереди",done:"Готово",cancelled:"Отменено",files_of:"{0} из {1} файлов",wrong_code:"Неверный код",locked:"Слишком много попыток. Перезапустите передачу на iPhone.",expired:"Сессия истекла",used:"Код уже использован. Перезапустите передачу на iPhone.",unsupported:"Формат не поддерживается",not_audio:"Это не аудиофайл",no_space:"На iPhone не хватает места",too_large:"Файл слишком большой",empty:"Пустой файл",unauthorized:"Сессия завершена",network:"Связь потеряна. Не закрывайте LUME на iPhone."},
+ro:{subtitle:"Trimite muzică de pe calculator pe iPhone prin Wi-Fi.",enter:"Introdu codul din 6 cifre afișat pe iPhone.",connect:"Conectare",drop:"Trage muzica aici",formats:"MP3, FLAC, WAV, AAC, M4A, ALAC, AIFF, OGG, OPUS, ZIP, LRC, M3U",files:"Alege fișiere",folder:"Alege un dosar",cancel:"Anulează",retry:"Reîncearcă",queued:"În așteptare",done:"Gata",cancelled:"Anulat",files_of:"{0} din {1} fișiere",wrong_code:"Cod greșit",locked:"Prea multe încercări. Repornește transferul pe iPhone.",expired:"Sesiunea a expirat",used:"Codul a fost deja folosit. Repornește transferul pe iPhone.",unsupported:"Format neacceptat",not_audio:"Nu este un fișier audio",no_space:"Spațiu insuficient pe iPhone",too_large:"Fișierul este prea mare",empty:"Fișier gol",unauthorized:"Sesiune încheiată",network:"Conexiune pierdută. Ține LUME deschis pe iPhone."}};
+const T=TEXT[(navigator.language||"en").slice(0,2)]||TEXT.en;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);
+const $=id=>document.getElementById(id);
+let token="",items=[],active=null,started=0,sentBase=0;
+
+async function connect(){
+  $("error").textContent="";
+  try{
+    const r=await fetch("/auth?code="+encodeURIComponent($("code").value.trim()),{method:"POST"});
+    const j=await r.json();
+    if(!r.ok){$("error").textContent=T[j.error]||j.error;return}
+    token=j.token;$("login").classList.add("hidden");$("upload").classList.remove("hidden");render();
+  }catch(e){$("error").textContent=T.network}
+}
+$("connect").onclick=connect;
+$("code").onkeydown=e=>{if(e.key==="Enter")connect()};
+$("pickFiles").onclick=()=>$("files").click();
+$("pickFolder").onclick=()=>$("folder").click();
+for(const id of ["files","folder"])$(id).onchange=e=>{add([...e.target.files].map(f=>({file:f,folder:(f.webkitRelativePath||"").split("/").slice(-2,-1)[0]||""})));e.target.value=""};
+
+const drop=$("drop");
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+drop.ondragleave=()=>drop.classList.remove("over");
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>e.preventDefault());
+drop.ondrop=async e=>{
+  e.preventDefault();drop.classList.remove("over");
+  const entries=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  const out=[];
+  async function walk(entry,folder){
+    if(entry.isFile){out.push({file:await new Promise((ok,no)=>entry.file(ok,no)),folder})}
+    else{
+      const reader=entry.createReader();
+      for(;;){
+        const batch=await new Promise((ok,no)=>reader.readEntries(ok,no));
+        if(!batch.length)break;
+        for(const child of batch)await walk(child,entry.name);
+      }
+    }
+  }
+  for(const entry of entries)await walk(entry,"");
+  add(out);
+};
+
+const ALLOWED=/\.(mp3|flac|wav|wave|aac|m4a|m4b|alac|aif|aiff|aifc|caf|ogg|oga|opus|zip|lrc|txt|m3u8?)$/i;
+function add(list){
+  for(const x of list){
+    if(x.file.name.startsWith("."))continue;
+    items.push({...x,sent:0,state:ALLOWED.test(x.file.name)?"queued":"failed",error:ALLOWED.test(x.file.name)?"":"unsupported"});
+  }
+  if(!active){started=Date.now();sentBase=items.reduce((s,i)=>s+i.sent,0)}
+  // Audio first, so lyrics and playlists can find their tracks.
+  items.sort((a,b)=>/\.(lrc|txt|m3u8?)$/i.test(a.file.name)-/\.(lrc|txt|m3u8?)$/i.test(b.file.name));
+  render();pump();
+}
+function pump(){
+  if(active)return;
+  const item=items.find(i=>i.state==="queued");
+  if(!item){render();return}
+  item.state="sending";
+  const xhr=new XMLHttpRequest();active={xhr,item};
+  xhr.open("POST","/upload?name="+encodeURIComponent(item.file.name)+"&folder="+encodeURIComponent(item.folder));
+  xhr.setRequestHeader("X-Lume-Token",token);
+  xhr.upload.onprogress=e=>{item.sent=e.loaded;render()};
+  const fail=key=>{item.state="failed";item.error=key;item.sent=0};
+  xhr.onload=()=>{
+    if(xhr.status===200){item.state="done";item.sent=item.file.size}
+    else{let k="network";try{k=JSON.parse(xhr.responseText).error}catch(e){}fail(k)}
+  };
+  xhr.onerror=()=>fail("network");
+  xhr.onabort=()=>{item.state="cancelled";item.sent=0};
+  xhr.onloadend=()=>{active=null;render();pump()};
+  xhr.send(item.file);
+}
+$("cancel").onclick=()=>{items.forEach(i=>{if(i.state==="queued")i.state="cancelled"});if(active)active.xhr.abort();render()};
+$("retry").onclick=()=>{items.forEach(i=>{if(i.state==="failed"&&i.error!=="unsupported"||i.state==="cancelled")i.state="queued"});started=Date.now();sentBase=items.reduce((s,i)=>s+i.sent,0);render();pump()};
+
+const size=b=>b>1e9?(b/1e9).toFixed(2)+" GB":(b/1e6).toFixed(1)+" MB";
+let pending=false;
+function render(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(()=>{
+    pending=false;
+    const total=items.reduce((s,i)=>s+i.file.size,0),sent=items.reduce((s,i)=>s+i.sent,0);
+    $("summary").textContent=T.files_of.replace("{0}",items.filter(i=>i.state==="done").length).replace("{1}",items.length);
+    $("total").style.width=(total?sent/total*100:0)+"%";
+    $("speed").textContent=active?size((sent-sentBase)/Math.max((Date.now()-started)/1000,.5))+"/s":"";
+    const list=$("list");list.textContent="";
+    for(const i of items.slice(-300).reverse()){
+      const li=document.createElement("li");if(i.state==="failed")li.className="fail";
+      const line=document.createElement("div");line.className="line";
+      const name=document.createElement("span");name.textContent=i.file.name;
+      const state=document.createElement("span");state.className="state";
+      const pct=Math.round(i.sent/(i.file.size||1)*100);
+      state.textContent=i.state==="sending"?pct+"% · "+size(i.file.size):i.state==="failed"?(T[i.error]||i.error):T[i.state];
+      line.append(name,state);
+      const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=pct+"%";bar.append(fill);
+      li.append(line,bar);list.append(li);
+    }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+name: CI
+on:
+  push:
+    branches: ["main", "claude/**"]
+    paths-ignore: ["**/*.md", "Documentation/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  core:
+    name: Core logic (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test LumeCore
+        working-directory: Packages/LumeCore
+        run: swift test
+
+  ios:
+    name: iOS build, tests, screenshots, IPA
+    needs: core
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check translations
+        run: python3 scripts/localize.py
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Pick a simulator
+        run: |
+          UDID=$(python3 scripts/pick_simulator.py)
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID"
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test -project LumeMusic.xcodeproj -scheme LumeMusic -destination "id=$UDID" \
+            -resultBundlePath build/Tests.xcresult -parallel-testing-enabled NO 2>&1 | tee build.log | grep -E "error:|warning: .*LumeMusic|Test Case|Test Suite|\*\*" || { tail -80 build.log; exit 1; }
+      - name: Report results
+        if: always()
+        run: test -f build.log && python3 scripts/ci_report.py build.log || true
+      - name: Export screenshots
+        if: always()
+        run: |
+          test -d build/Tests.xcresult || exit 0
+          xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/attachments
+          python3 scripts/export_screenshots.py
+      - name: Build unsigned IPA for sideloading
+        run: |
+          set -o pipefail
+          xcodebuild build -project LumeMusic.xcodeproj -scheme LumeMusic -configuration Release -sdk iphoneos \
+            -destination "generic/platform=iOS" -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO 2>&1 | tee ipa.log | grep -E "error:|\*\*" || { tail -60 ipa.log; exit 1; }
+          APP=build/device/Build/Products/Release-iphoneos/LumeMusic.app
+          # Ad-hoc signatures carry the App Group entitlement over to the re-signing tool.
+          codesign -f -s - --entitlements LumeWidgets/LumeWidgets.entitlements "$APP/PlugIns/LumeWidgets.appex"
+          codesign -f -s - --entitlements LumeMusic/LumeMusic.entitlements "$APP"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          (cd build/ipa && zip -qry ../LUME-Music-unsigned.ipa Payload)
+          echo "::notice title=IPA::$(du -h build/LUME-Music-unsigned.ipa | cut -f1) unsigned IPA built"
+      - name: Report device build errors
+        if: failure()
+        run: test -f ipa.log && python3 scripts/ci_report.py ipa.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LUME-Music-unsigned-ipa
+          path: build/LUME-Music-unsigned.ipa
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: Documentation/screenshots
+          if-no-files-found: ignore
+      - name: Commit screenshots and project back to the branch
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in Documentation/screenshots LumeMusic.xcodeproj LumeMusic/Info.plist LumeMusic/LumeMusic.entitlements LumeWidgets/Info.plist LumeWidgets/LumeWidgets.entitlements; do
+            test -e "$path" && git add -A "$path"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update screenshots and generated Xcode project [skip ci]"
+          git pull --rebase --autostash && git push

@@ -1,0 +1,54 @@
+# Alternative to GitHub Actions. Started by hand in the Codemagic web app.
+workflows:
+  lume-ios:
+    name: LUME Music (tests, screenshots, unsigned IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      xcode: 26.6
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          python3 scripts/localize.py
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Test on a simulator
+        ignore_failure: true  # the IPA is still wanted; failed tests stay listed in report.txt
+        script: |
+          set -o pipefail
+          mkdir -p build
+          UDID=$(python3 scripts/pick_simulator.py 2> build/report.txt) || { cat build/report.txt; exit 1; }
+          cat build/report.txt
+          xcodebuild build-for-testing -project LumeMusic.xcodeproj -scheme LumeMusic -destination "id=$UDID" \
+            -derivedDataPath build/sim -IDEBuildingContinueBuildingAfterErrors=YES > build/test.log 2>&1 \
+            || { grep -E "error:|\*\* " build/test.log | sort -u | tee build/report.txt; exit 1; }
+          sh scripts/smoke_launch.sh "$UDID" build/sim/Build/Products/Debug-iphonesimulator/LumeMusic.app > build/report.txt 2>&1 \
+            || { cat build/report.txt; exit 1; }
+          STATUS=0
+          xcodebuild test-without-building -project LumeMusic.xcodeproj -scheme LumeMusic -destination "id=$UDID" \
+            -derivedDataPath build/sim -resultBundlePath build/Tests.xcresult -parallel-testing-enabled NO > build/test.log 2>&1 || STATUS=$?
+          grep -E "error:|Test Case .*(passed|failed)|\*\* " build/test.log | sort -u > build/report.txt || true
+          if [ -d build/Tests.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/attachments
+            python3 scripts/export_screenshots.py
+          fi
+          if [ $STATUS != 0 ]; then tail -40 build/test.log >> build/report.txt; python3 scripts/crash_report.py >> build/report.txt; fi
+          cat build/report.txt
+          exit $STATUS
+      - name: Build unsigned IPA
+        script: |
+          set -o pipefail
+          xcodebuild build -project LumeMusic.xcodeproj -scheme LumeMusic -configuration Release -sdk iphoneos \
+            -destination "generic/platform=iOS" -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO > build/ipa.log 2>&1 \
+            || { grep -E "error:|\*\* " build/ipa.log | tee -a build/report.txt; exit 1; }
+          APP=build/device/Build/Products/Release-iphoneos/LumeMusic.app
+          codesign -f -s - --entitlements LumeWidgets/LumeWidgets.entitlements "$APP/PlugIns/LumeWidgets.appex"
+          codesign -f -s - --entitlements LumeMusic/LumeMusic.entitlements "$APP"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          (cd build/ipa && zip -qry ../LUME-Music-unsigned.ipa Payload)
+    artifacts:
+      - build/report.txt
+      - build/LUME-Music-unsigned.ipa
+      - Documentation/screenshots/*

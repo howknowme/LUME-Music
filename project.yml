@@ -1,0 +1,141 @@
+# Xcode project definition. Regenerate with: xcodegen generate
+name: LumeMusic
+options:
+  bundleIdPrefix: com.howknowme
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+packages:
+  LumeCore:
+    path: Packages/LumeCore
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: "0.9.19"
+targets:
+  LumeMusic:
+    type: application
+    platform: iOS
+    sources:
+      - path: LumeMusic
+        excludes: ["Info.plist", "LumeMusic.entitlements"]
+      - path: Shared
+    dependencies:
+      - package: LumeCore
+      - package: ZIPFoundation
+      - target: LumeWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.howknowme.lume
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+    info:
+      path: LumeMusic/Info.plist
+      properties:
+        CFBundleDisplayName: LUME
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ru, ro]
+        ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
+        NSLocalNetworkUsageDescription: LUME uses your local network so your computer can send music to this iPhone.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.howknowme.lume
+            CFBundleURLSchemes: [lume]
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Audio and music archives
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.audio
+              - public.zip-archive
+              - public.m3u-playlist
+              - org.xiph.flac
+              - com.howknowme.lume.ogg
+              - com.howknowme.lume.opus
+              - com.howknowme.lume.lrc
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.howknowme.lume.ogg
+            UTTypeConformsTo: [public.audio]
+            UTTypeTagSpecification:
+              public.filename-extension: [ogg, oga]
+          - UTTypeIdentifier: com.howknowme.lume.opus
+            UTTypeConformsTo: [public.audio]
+            UTTypeTagSpecification:
+              public.filename-extension: [opus]
+          - UTTypeIdentifier: com.howknowme.lume.lrc
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [lrc]
+    entitlements:
+      path: LumeMusic/LumeMusic.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.howknowme.lume]
+  LumeWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LumeWidgets
+        excludes: ["Info.plist", "LumeWidgets.entitlements"]
+      - path: Shared
+      - path: LumeMusic/Localization
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.howknowme.lume.widgets
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET"
+    info:
+      path: LumeWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: LUME
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: LumeWidgets/LumeWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.howknowme.lume]
+  LumeMusicTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: Packages/LumeCore/Tests/LumeCoreTests/Fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: LumeMusic
+      - package: LumeCore
+      - package: ZIPFoundation
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  LumeMusicUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LumeMusic
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  LumeMusic:
+    build:
+      targets:
+        LumeMusic: all
+    test:
+      targets: [LumeMusicTests, LumeMusicUITests]
