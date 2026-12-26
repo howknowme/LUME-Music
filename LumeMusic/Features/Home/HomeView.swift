@@ -37,6 +37,10 @@ struct HomeView: View {
             .padding(.bottom, 24)
         }
         .screenBackground()
+        // There is no navigation bar, so content would otherwise scroll under the clock.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0).background(.ultraThinMaterial)
+        }
         .toolbarVisibility(.hidden, for: .navigationBar)
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showTransfer) { TransferView() }

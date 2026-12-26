@@ -19,16 +19,17 @@ struct LyricsView: View {
                     VStack(spacing: 16) {
                         ContentUnavailableView(L("No Lyrics"), systemImage: "quote.bubble",
                                                description: Text(L("Import an LRC or TXT file, or type the text yourself.")))
-                        Button(L("Import File")) { importing = true }.buttonStyle(.glassProminent)
+                        Button(L("Import File")) { importing = true }.buttonStyle(.brand)
                         Button(L("Write Lyrics")) { editing = true }.buttonStyle(.glass)
                     }
                     .padding(.bottom, 40)
                 }
             }
+            .screenBackground()
             .navigationTitle(player.current?.title ?? L("Lyrics"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() }.accessibilityIdentifier("closeSheet") }
                 ToolbarItem(placement: .primaryAction) {
                     Menu(L("Options"), systemImage: "textformat.size") {
                         Button(L("Larger Text"), systemImage: "plus.magnifyingglass") { settings.lyricsFontSize = min(settings.lyricsFontSize + 3, 44) }

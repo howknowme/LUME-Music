@@ -305,10 +305,11 @@ struct QueueView: View {
                 }
             }
             .listStyle(.plain)
+            .screenBackground()
             .navigationTitle(L("Queue"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() }.accessibilityIdentifier("closeSheet") }
                 ToolbarItem(placement: .primaryAction) { EditButton() }
             }
         }

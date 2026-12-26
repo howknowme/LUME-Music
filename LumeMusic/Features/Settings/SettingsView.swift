@@ -10,7 +10,7 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var settings = settings
         NavigationStack {
-            Form {
+            ThemedForm {
                 NavigationLink { AppearanceSettings() } label: { Label(L("Appearance"), systemImage: "paintbrush") }
                 NavigationLink { AudioSettings() } label: { Label(L("Audio"), systemImage: "speaker.wave.2") }
                 NavigationLink { LibrarySettings() } label: { Label(L("Library"), systemImage: "square.stack") }
@@ -42,7 +42,7 @@ private struct AppearanceSettings: View {
 
     var body: some View {
         @Bindable var settings = settings
-        Form {
+        ThemedForm {
             Section(L("Theme")) {
                 Picker(L("Theme"), selection: $settings.appearance) {
                     Text(L("System")).tag(AppearanceMode.system)
@@ -107,7 +107,7 @@ private struct AudioSettings: View {
 
     var body: some View {
         @Bindable var settings = settings
-        Form {
+        ThemedForm {
             Button(L("Equalizer"), systemImage: "slider.vertical.3") { equalizer = true }
             Section {
                 LabeledContent(L("Crossfade"), value: settings.crossfade == 0 ? L("Off") : Lf("%d s", Int(settings.crossfade)))
@@ -145,7 +145,7 @@ private struct LibrarySettings: View {
     @State private var busy = false
 
     var body: some View {
-        Form {
+        ThemedForm {
             Section(L("Add Music")) {
                 Button(L("Import from Files"), systemImage: "folder") { importing = true }
                 Button(L("Wi-Fi Transfer"), systemImage: "wifi") { transfer = true }
@@ -284,7 +284,7 @@ private struct StorageSettings: View {
     @State private var free: Int64 = 0
 
     var body: some View {
-        Form {
+        ThemedForm {
             LabeledContent(L("Music"), value: Storage.format(music))
             LabeledContent(L("Covers"), value: Storage.format(covers))
             LabeledContent(L("Cache"), value: Storage.format(cache))
@@ -318,7 +318,7 @@ private struct PrivacySettings: View {
 
     var body: some View {
         @Bindable var settings = settings
-        Form {
+        ThemedForm {
             Section {
                 Toggle(L("Collect Listening Statistics"), isOn: $settings.collectStatistics)
             } footer: {
@@ -331,6 +331,17 @@ private struct PrivacySettings: View {
         .navigationTitle(L("Privacy"))
         .confirmationDialog(L("Clear History and Statistics"), isPresented: $confirming, titleVisibility: .visible) {
             Button(L("Clear"), role: .destructive) { library.clearHistory() }
+        }
+    }
+}
+
+/// A form whose cards share the app's violet surface.
+private struct ThemedForm<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        Form {
+            Group { content }.listRowBackground(Theme.surface.opacity(0.75))
         }
     }
 }

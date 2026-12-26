@@ -8,6 +8,11 @@ final class ScreenshotTests: XCTestCase {
         continueAfterFailure = false
     }
 
+    override func tearDown() {
+        // What was on screen when something went wrong.
+        if (testRun?.failureCount ?? 0) > 0 { shot("99-failure") }
+    }
+
     private func launch(demo: Bool, language: String = "en") {
         app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-language", language] + (demo ? ["-demoLibrary"] : [])
@@ -27,6 +32,12 @@ final class ScreenshotTests: XCTestCase {
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 10), "\(element)", file: file, line: line)
         element.tap()
+    }
+
+    private func closeSheet() {
+        let button = app.buttons["closeSheet"]
+        tap(button)
+        XCTAssertTrue(button.waitForNonExistence(timeout: 5), "sheet stayed open")
     }
 
     func testOnboarding() {
@@ -57,19 +68,21 @@ final class ScreenshotTests: XCTestCase {
         element("playPause").tap()
         tap(app.buttons["Lyrics"])
         shot("07-lyrics")
-        tap(app.buttons["Close"].firstMatch)
+        closeSheet()
         tap(app.buttons["Equalizer"].firstMatch)
-        tap(app.buttons["Phonk"])
+        tap(app.buttons["Bass Boost"])
         shot("08-equalizer")
         tap(app.buttons["Done"].firstMatch)
         tap(app.buttons["Queue"])
         shot("09-queue")
-        tap(app.buttons["Close"].firstMatch)
-        tap(app.buttons["Visualizer"])
+        closeSheet()
+        // Segments are addressed by position: their symbols carry no stable names.
+        let styles = app.segmentedControls.firstMatch.buttons
+        tap(styles.element(boundBy: 2))
         shot("10-visualizer")
-        app.buttons["Immersive"].tap()
+        tap(styles.element(boundBy: 1))
         shot("11-immersive")
-        app.buttons["Classic"].tap()
+        tap(styles.element(boundBy: 0))
         tap(element("closePlayer"))
 
         tap(app.tabBars.buttons["Playlists"])
