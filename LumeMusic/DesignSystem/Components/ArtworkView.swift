@@ -5,7 +5,7 @@ struct ArtworkView: View {
     let artworkID: String?
     let seed: String
     var size: CGFloat? = nil
-    var radius: CGFloat = 12
+    var radius: CGFloat = Theme.artworkRadius
     @State private var image: UIImage?
     @Environment(\.displayScale) private var scale
 
@@ -45,33 +45,27 @@ struct ArtworkView: View {
     }
 }
 
-/// Deterministic art for tracks without a cover: a two-tone field with concentric "sound rings".
+/// Art for tracks without a cover: a few bars of their own, on a neutral tile.
 struct PlaceholderArtwork: View {
     let seed: String
 
-    private var hash: Int { seed.unicodeScalars.reduce(7) { ($0 &* 31 &+ Int($1.value)) & 0xFFFFFF } }
+    private var bars: [Float] {
+        var state = seed.unicodeScalars.reduce(7) { ($0 &* 31 &+ Int($1.value)) & 0xFFFFFF }
+        return (0..<7).map { _ in
+            state = (state &* 1_103_515_245 &+ 12_345) & 0x7FFF_FFFF
+            return 0.2 + Float((state >> 16) % 80) / 100
+        }
+    }
 
     var body: some View {
-        // Violet through pink, so generated covers match the app.
-        let hue = 0.69 + Double(hash % 100) / 100 * 0.2
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             ZStack {
-                LinearGradient(colors: [Color(hue: hue, saturation: 0.55, brightness: 0.55),
-                                        Color(hue: (hue + 0.1).truncatingRemainder(dividingBy: 1), saturation: 0.75, brightness: 0.22)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                ForEach(1..<5) { ring in
-                    Circle()
-                        .strokeBorder(.white.opacity(0.16 - Double(ring) * 0.025), lineWidth: max(1, side * 0.008))
-                        .frame(width: side * (0.3 + CGFloat(ring) * 0.22))
-                        .offset(x: side * CGFloat(hash % 7 - 3) * 0.04, y: side * 0.12)
-                }
-                Image(systemName: "waveform")
-                    .font(.system(size: side * 0.26, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                Theme.surface
+                WaveformBars(peaks: bars, played: .secondary, rest: Color.secondary.opacity(0.7))
+                    .frame(width: side * 0.5, height: side * 0.42)
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
-            .clipped()
         }
     }
 }

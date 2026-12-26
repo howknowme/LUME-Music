@@ -39,7 +39,6 @@ struct StatisticsView: View {
             }
             .padding(20)
         }
-        .screenBackground()
         .navigationTitle("LUME Recap")
     }
 
@@ -51,12 +50,14 @@ struct StatisticsView: View {
     }
 
     private func recap(_ stats: ListeningStats) -> some View {
-        var cards = [RecapCard(kicker: L("Minutes Listened"), value: "\(stats.minutes)", caption: Lf("%d plays", stats.plays), hue: 0.74)]
+        let busiest = max(stats.byHour.max() ?? 0, 1)
+        var cards = [RecapCard(kicker: L("Minutes Listened"), value: "\(stats.minutes)", caption: Lf("%d plays", stats.plays),
+                               color: Color(hex: "5B3FD6"), bars: stats.byHour.map { Float($0 / busiest) })]
         if let top = stats.topTracks.first, let track = library.track(top.id) {
-            cards.append(RecapCard(kicker: L("Your Top Track"), value: track.title, caption: track.displayArtist, hue: 0.83))
+            cards.append(RecapCard(kicker: L("Your Top Track"), value: track.title, caption: track.displayArtist, color: Color(hex: "B83260")))
         }
         if let artist = stats.topArtists.first {
-            cards.append(RecapCard(kicker: L("Your Top Artist"), value: artist.name, caption: Lf("%d plays", artist.plays), hue: 0.91))
+            cards.append(RecapCard(kicker: L("Your Top Artist"), value: artist.name, caption: Lf("%d plays", artist.plays), color: Color(hex: "1C1C1E")))
         }
         return ScrollView(.horizontal) {
             HStack(spacing: 16) {
@@ -105,7 +106,7 @@ struct StatisticsView: View {
             Text(title).font(.headline)
             Chart(Array(zip(labels, values)), id: \.0) { item in
                 BarMark(x: .value("Label", item.0), y: .value(L("Minutes"), item.1 / 60))
-                    .foregroundStyle(Theme.gradient(accent))
+                    .foregroundStyle(accent)
                     .cornerRadius(3)
             }
             .chartXAxis {
@@ -123,7 +124,7 @@ struct StatisticsView: View {
                 Text(title).font(.headline)
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                     HStack(spacing: 12) {
-                        Text("\(index + 1)").font(.headline.monospacedDigit()).foregroundStyle(accent).frame(width: 28)
+                        Text("\(index + 1)").font(.headline.monospacedDigit()).foregroundStyle(Theme.secondaryText).frame(width: 28)
                         VStack(alignment: .leading) {
                             Text(row.0).lineLimit(1)
                             if !row.1.isEmpty { Text(row.1).font(.caption).foregroundStyle(Theme.secondaryText).lineLimit(1) }
@@ -145,28 +146,29 @@ struct RecapCard: View, Identifiable {
     let kicker: String
     let value: String
     let caption: String
-    let hue: Double
+    let color: Color
+    /// Listening by hour of the day, drawn like a waveform.
+    var bars: [Float] = []
     var id: String { kicker }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("LUME").font(.caption.weight(.heavy)).tracking(5)
+            Text("LUME Recap").font(.footnote.weight(.semibold)).opacity(0.7)
             Spacer()
+            if !bars.isEmpty {
+                WaveformBars(peaks: bars, played: .white.opacity(0.9), rest: .white.opacity(0.9))
+                    .frame(height: 90)
+                Spacer()
+            }
             Text(kicker).font(.headline).opacity(0.75)
-            Text(value).font(.system(size: 44, weight: .heavy)).lineLimit(3).minimumScaleFactor(0.4)
+            Text(value).font(.system(size: 44, weight: .bold).width(.expanded)).lineLimit(3).minimumScaleFactor(0.4)
             Text(caption).font(.subheadline.weight(.semibold)).opacity(0.75).lineLimit(2)
         }
         .foregroundStyle(.white)
         .padding(24)
         .frame(width: 270, height: 338, alignment: .leading)
-        .background {
-            ZStack {
-                LinearGradient(colors: [Color(hue: hue, saturation: 0.7, brightness: 0.65), Color(hue: hue + 0.08, saturation: 0.85, brightness: 0.14)],
-                               startPoint: .topTrailing, endPoint: .bottomLeading)
-                Circle().strokeBorder(.white.opacity(0.14), lineWidth: 26).frame(width: 260).offset(x: 110, y: -110)
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .background(color)
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     @MainActor var png: Image? {

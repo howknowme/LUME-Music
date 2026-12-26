@@ -40,6 +40,11 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(button.waitForNonExistence(timeout: 5), "sheet stayed open")
     }
 
+    private func playerStyle(_ name: String) {
+        tap(app.buttons["playerMenu"])
+        tap(app.buttons[name])
+    }
+
     func testOnboarding() {
         launch(demo: false)
         XCTAssertTrue(app.buttons["importMusic"].waitForExistence(timeout: 20))
@@ -57,7 +62,7 @@ final class ScreenshotTests: XCTestCase {
 
         tap(app.tabBars.buttons["Library"])
         shot("04-library")
-        tap(app.staticTexts["Songs"])
+        tap(element("library.songs"))
         shot("05-songs")
         app.staticTexts["Aurora Drift"].firstMatch.tap()
 
@@ -76,13 +81,11 @@ final class ScreenshotTests: XCTestCase {
         tap(app.buttons["Queue"])
         shot("09-queue")
         closeSheet()
-        // Segments are addressed by position: their symbols carry no stable names.
-        let styles = app.segmentedControls.firstMatch.buttons
-        tap(styles.element(boundBy: 2))
+        playerStyle("Visualizer")
         shot("10-visualizer")
-        tap(styles.element(boundBy: 1))
+        playerStyle("Immersive")
         shot("11-immersive")
-        tap(styles.element(boundBy: 0))
+        playerStyle("Classic")
         tap(element("closePlayer"))
 
         tap(app.tabBars.buttons["Playlists"])
@@ -101,7 +104,7 @@ final class ScreenshotTests: XCTestCase {
     func testRecapSettingsAndTransfer() {
         launch(demo: true)
         tap(app.tabBars.buttons["Library"])
-        tap(app.staticTexts["LUME Recap"])
+        tap(element("library.recap"))
         shot("15-recap")
         tap(app.tabBars.buttons["Home"])
         tap(element("settings"))

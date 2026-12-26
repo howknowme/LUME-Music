@@ -9,22 +9,21 @@ struct LibraryView: View {
     @State private var showTransfer = false
 
     var body: some View {
-        List {
-            Section {
-                row(.tracks(.all), L("Songs"), "music.note", library.tracks.count)
-                row(.artists, L("Artists"), "music.mic", library.artists.count)
-                row(.albums, L("Albums"), "square.stack", library.albums.count)
-                row(.genres, L("Genres"), "guitars", library.genres.count)
-                row(.folders, L("Folders"), "folder", library.folders.count)
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                row(.tracks(.all), "songs", L("Songs"), "music.note", library.tracks.count)
+                row(.artists, "artists", L("Artists"), "music.mic", library.artists.count)
+                row(.albums, "albums", L("Albums"), "square.stack", library.albums.count)
+                row(.genres, "genres", L("Genres"), "guitars", library.genres.count)
+                row(.folders, "folders", L("Folders"), "folder", library.folders.count)
+                row(.tracks(.favorites), "favorites", L("Favorites"), "heart", library.favorites.count)
+                row(.tracks(.recentlyAdded), "added", L("Recently Added"), "clock.badge", library.tracks.count)
+                row(.tracks(.history), "history", L("History"), "clock.arrow.circlepath", library.recentlyPlayed.count)
+                row(.statistics, "recap", "LUME Recap", "chart.bar.xaxis", nil)
+                recentAlbums
             }
-            Section {
-                row(.tracks(.favorites), L("Favorites"), "heart", library.favorites.count)
-                row(.tracks(.recentlyAdded), L("Recently Added"), "clock.badge", library.tracks.count)
-                row(.tracks(.history), L("History"), "clock.arrow.circlepath", library.recentlyPlayed.count)
-                row(.statistics, "LUME Recap", "chart.bar.xaxis", nil)
-            }
+            .padding(.bottom, 24)
         }
-        .screenBackground()
         .navigationTitle(L("Library"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -37,21 +36,42 @@ struct LibraryView: View {
         .sheet(isPresented: $showTransfer) { TransferView() }
     }
 
-    private func row(_ route: Route, _ title: String, _ symbol: String, _ count: Int?) -> some View {
+    private func row(_ route: Route, _ id: String, _ title: String, _ symbol: String, _ count: Int?) -> some View {
         NavigationLink(value: route) {
-            HStack(spacing: 14) {
-                Image(systemName: symbol)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 34, height: 34)
-                    .background(Theme.fill(accent), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                Text(title).font(.body.weight(.medium))
-                Spacer()
-                if let count { Text("\(count)").foregroundStyle(Theme.secondaryText).monospacedDigit() }
+            VStack(spacing: 0) {
+                HStack(spacing: 14) {
+                    Image(systemName: symbol).font(.title3).foregroundStyle(accent).frame(width: 32)
+                    Text(title).font(.title3)
+                    Spacer()
+                    if let count { Text("\(count)").foregroundStyle(Theme.secondaryText).monospacedDigit() }
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .padding(.vertical, 12)
+                Divider().padding(.leading, 46)
             }
-            .padding(.vertical, 4)
+            .contentShape(Rectangle())
         }
-        .listRowBackground(Theme.surface.opacity(0.7))
+        .buttonStyle(.plain)
+        .padding(.horizontal, 20)
+        .accessibilityIdentifier("library." + id)
+    }
+
+    private func added(_ album: NamedGroup) -> Date {
+        album.trackIDs.compactMap { library.track($0)?.dateAdded }.max() ?? .distantPast
+    }
+
+    @ViewBuilder private var recentAlbums: some View {
+        let dated: [(album: NamedGroup, date: Date)] = library.albums.map { ($0, added($0)) }
+        let albums: [NamedGroup] = dated.sorted { $0.date > $1.date }.prefix(8).map { $0.album }
+        if !albums.isEmpty {
+            SectionHeader<Route>(title: L("Recently Added")).padding(.top, 30).padding(.bottom, 12)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 16)], spacing: 20) {
+                ForEach(albums) { album in
+                    NavigationLink(value: Route.tracks(.album(album.id))) { AlbumCard(group: album) }.buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 20)
+        }
     }
 }
 
@@ -114,7 +134,6 @@ struct TrackListView: View {
             }
         }
         .listStyle(.plain)
-        .screenBackground()
         .environment(\.editMode, $editMode)
         .navigationTitle(source.title)
         .overlay {
@@ -182,7 +201,6 @@ struct GroupListView: View {
             .listRowBackground(Color.clear)
         }
         .listStyle(.plain)
-        .screenBackground()
         .navigationTitle(kind == .artists ? L("Artists") : (kind == .genres ? L("Genres") : L("Folders")))
         .overlay {
             if groups.isEmpty { ContentUnavailableView(L("Nothing Here Yet"), systemImage: "music.note") }
@@ -205,7 +223,7 @@ struct AlbumCard: View {
     var body: some View {
         let first = library.track(group.trackIDs.first)
         VStack(alignment: .leading, spacing: 6) {
-            ArtworkView(artworkID: first?.artworkID, seed: group.name + group.detail, radius: 14)
+            ArtworkView(artworkID: first?.artworkID, seed: group.name + group.detail, radius: Theme.artworkRadius)
             Text(group.name).font(.subheadline.weight(.semibold)).lineLimit(1)
             Text(group.detail).font(.caption).foregroundStyle(Theme.secondaryText).lineLimit(1)
         }
@@ -226,7 +244,6 @@ struct AlbumGridView: View {
             }
             .padding(20)
         }
-        .screenBackground()
         .navigationTitle(L("Albums"))
         .overlay {
             if albums.isEmpty { ContentUnavailableView(L("Nothing Here Yet"), systemImage: "square.stack") }

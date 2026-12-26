@@ -46,7 +46,6 @@ struct PlaylistsView: View {
             }
         }
         .listStyle(.plain)
-        .screenBackground()
         .navigationTitle(L("Playlists"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -152,7 +151,6 @@ struct PlaylistDetailView: View {
             }
         }
         .listStyle(.plain)
-        .screenBackground()
         .navigationTitle(playlist.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

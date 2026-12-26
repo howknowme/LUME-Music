@@ -34,11 +34,11 @@ struct TransferView: View {
                         .font(.footnote).foregroundStyle(Theme.secondaryText)
                     } else if let message = server.errorMessage {
                         Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
-                        Button(L("Retry")) { server.start() }.buttonStyle(.brand)
+                        Button(L("Retry")) { server.start() }.buttonStyle(.glassProminent)
                     } else if server.isRunning {
                         ProgressView()
                     } else {
-                        Button(L("Start Transfer")) { server.start() }.buttonStyle(.brand).controlSize(.large)
+                        Button(L("Start Transfer")) { server.start() }.buttonStyle(.glassProminent).controlSize(.large)
                     }
                     if importer.isRunning { ProgressView(Lf("Importing %d of %d", importer.completed, importer.total)) }
                     if !server.received.isEmpty {
@@ -60,7 +60,6 @@ struct TransferView: View {
                 }
                 .padding(22)
             }
-            .screenBackground()
             .navigationTitle(L("Wi-Fi Transfer"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }

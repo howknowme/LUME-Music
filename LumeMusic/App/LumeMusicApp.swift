@@ -4,6 +4,8 @@ import SwiftUI
 struct LumeMusicApp: App {
     private let environment = AppEnvironment.shared
 
+    init() { Theme.useExpandedTitles() }
+
     var body: some Scene {
         WindowGroup {
             RootView()

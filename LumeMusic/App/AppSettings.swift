@@ -48,7 +48,7 @@ final class AppSettings {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         appearance = AppearanceMode(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .dark
-        accent = defaults.string(forKey: "accent") ?? "A78BFA"
+        accent = defaults.string(forKey: "accent") ?? "8B6CFF"
         effectIntensity = defaults.object(forKey: "effectIntensity") as? Double ?? 1
         playerStyle = PlayerStyle(rawValue: defaults.string(forKey: "playerStyle") ?? "") ?? .classic
         language = AppLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .system

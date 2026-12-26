@@ -1,19 +1,27 @@
 import SwiftUI
 
+/// A section title; the whole title opens the section.
 struct SectionHeader<Destination: Hashable>: View {
     let title: String
     var destination: Destination?
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.title2.bold())
-            Spacer()
+        Group {
             if let destination {
                 NavigationLink(value: destination) {
-                    Text(L("See All")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.secondaryText)
+                    HStack(spacing: 6) {
+                        Text(title).font(.display(.title3))
+                        Image(systemName: "chevron.right").font(.subheadline.weight(.bold)).foregroundStyle(Theme.secondaryText)
+                    }
                 }
+                .buttonStyle(.plain)
+            } else {
+                Text(title).font(.display(.title3))
             }
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
         .accessibilityAddTraits(.isHeader)
     }
@@ -39,10 +47,10 @@ struct GlassChips<Value: Hashable & Sendable>: View {
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(selection == value ? Color.white : Color.primary)
                                 .padding(.horizontal, 16)
-                                .padding(.vertical, 9)
+                                .padding(.vertical, 8)
                         }
                         .buttonStyle(.plain)
-                        .glassEffect(selection == value ? .regular.tint(accent.mix(with: .black, by: 0.25)).interactive() : .regular.interactive(), in: .capsule)
+                        .glassEffect(selection == value ? .regular.tint(accent).interactive() : .regular.interactive(), in: .capsule)
                         .glassEffectID(value, in: namespace)
                         .accessibilityAddTraits(selection == value ? .isSelected : [])
                     }
@@ -86,19 +94,18 @@ struct PlayShuffleButtons: View {
     let shuffle: () -> Void
 
     var body: some View {
-        GlassEffectContainer(spacing: 12) {
-            HStack(spacing: 12) {
-                Button(action: play) {
-                    Label(L("Play"), systemImage: "play.fill").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.brand)
-                Button(action: shuffle) {
-                    Label(L("Shuffle"), systemImage: "shuffle").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glass)
-            }
-            .controlSize(.large)
-            .font(.headline)
+        HStack(spacing: 12) {
+            button(L("Play"), "play.fill", action: play)
+            button(L("Shuffle"), "shuffle", action: shuffle)
         }
+    }
+
+    private func button(_ title: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: symbol).font(.headline).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
     }
 }

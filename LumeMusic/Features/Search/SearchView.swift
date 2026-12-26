@@ -70,7 +70,6 @@ struct SearchView: View {
             }
         }
         .listStyle(.plain)
-        .screenBackground()
         .navigationTitle(L("Search"))
         .searchable(text: $query, prompt: L("Songs, artists, albums, files"))
         .autocorrectionDisabled()

@@ -3,7 +3,7 @@ import LumeCore
 import MediaPlayer
 import SwiftUI
 
-/// Draggable progress bar that only seeks when the finger lifts.
+/// The track's own waveform; dragging it only seeks when the finger lifts.
 struct ScrubBar: View {
     @Environment(\.accent) private var accent
     @Environment(PlayerController.self) private var player
@@ -12,14 +12,16 @@ struct ScrubBar: View {
     var body: some View {
         let duration = max(player.duration, 0.01)
         let value = scrubbing ?? min(player.position, duration)
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(.white.opacity(0.2))
-                    Capsule().fill(Theme.gradient(accent)).frame(width: proxy.size.width * value / duration)
+                ZStack {
+                    if let track = player.current {
+                        TrackWaveform(track: track, progress: value / duration,
+                                      played: accent.mix(with: .white, by: 0.25), rest: .white.opacity(0.24))
+                            .frame(height: scrubbing == nil ? 40 : 52)
+                    }
                 }
-                .frame(height: scrubbing == nil ? 6 : 12)
-                .frame(maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
                 .highPriorityGesture(DragGesture(minimumDistance: 0)
                     .onChanged { scrubbing = min(max($0.location.x / proxy.size.width, 0), 1) * duration }
@@ -28,7 +30,7 @@ struct ScrubBar: View {
                         scrubbing = nil
                     })
             }
-            .frame(height: 24)
+            .frame(height: 52)
             .animation(.snappy, value: scrubbing == nil)
             HStack {
                 Text(TimeText.format(value))
@@ -54,38 +56,39 @@ struct TransportControls: View {
         HStack {
             small("shuffle", L("Shuffle"), isOn: player.isShuffled) { player.toggleShuffle() }
             Spacer()
-            GlassEffectContainer(spacing: 18) {
-                HStack(spacing: 18) {
-                    GlassIconButton(symbol: "backward.fill", label: L("Previous"), size: 58) {
-                        taps += 1
-                        player.previous()
-                    }
-                    Button {
-                        taps += 1
-                        player.toggle()
-                    } label: {
-                        Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                            .font(.system(size: 32, weight: .bold))
-                            .contentTransition(.symbolEffect(.replace.downUp))
-                            .frame(width: 80, height: 80)
-                            .contentShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .background(Theme.fill(accent), in: .circle)
-                    .glassEffect(.clear.interactive(), in: .circle)
-                    .shadow(color: accent.opacity(0.55), radius: 18, y: 6)
-                    .accessibilityLabel(player.isPlaying ? L("Pause") : L("Play"))
-                    .accessibilityIdentifier("playPause")
-                    GlassIconButton(symbol: "forward.fill", label: L("Next"), size: 58) {
-                        taps += 1
-                        player.next()
-                    }
-                }
+            skip("backward.fill", L("Previous")) { player.previous() }
+            Spacer()
+            Button {
+                taps += 1
+                player.toggle()
+            } label: {
+                Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(size: 34, weight: .bold))
+                    .contentTransition(.symbolEffect(.replace.downUp))
+                    .frame(width: 78, height: 78)
+                    .contentShape(Circle())
             }
+            .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: .circle)
+            .accessibilityLabel(player.isPlaying ? L("Pause") : L("Play"))
+            .accessibilityIdentifier("playPause")
+            Spacer()
+            skip("forward.fill", L("Next")) { player.next() }
             Spacer()
             small(player.repeatMode == .one ? "repeat.1" : "repeat", L("Repeat"), isOn: player.repeatMode != .off) { player.cycleRepeat() }
         }
         .sensoryFeedback(.impact(weight: .medium), trigger: taps)
+    }
+
+    private func skip(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
+        Button {
+            taps += 1
+            action()
+        } label: {
+            Image(systemName: symbol).font(.system(size: 28)).frame(width: 52, height: 60).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private func small(_ symbol: String, _ label: String, isOn: Bool, action: @escaping () -> Void) -> some View {
@@ -93,10 +96,10 @@ struct TransportControls: View {
             taps += 1
             action()
         } label: {
-            Image(systemName: symbol).font(.title3.weight(.semibold)).frame(width: 36, height: 44)
+            Image(systemName: symbol).font(.body.weight(.semibold)).frame(width: 36, height: 44)
         }
         .buttonStyle(.plain)
-        .foregroundStyle(isOn ? accent : Color.white.opacity(0.65))
+        .foregroundStyle(isOn ? accent : Color.white.opacity(0.6))
         .accessibilityLabel(label)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }

@@ -12,6 +12,7 @@ enum Storage {
         .appendingPathComponent("Lume", isDirectory: true))
     static var decoded: URL { make(caches.appendingPathComponent("Decoded", isDirectory: true)) }
     static var thumbnails: URL { make(caches.appendingPathComponent("Thumbnails", isDirectory: true)) }
+    static var waveforms: URL { make(caches.appendingPathComponent("Waveforms", isDirectory: true)) }
     static var staging: URL { make(FileManager.default.temporaryDirectory.appendingPathComponent("Staging", isDirectory: true)) }
 
     private static func make(_ url: URL) -> URL {
@@ -37,6 +38,7 @@ enum Storage {
     static func clearCache() {
         try? FileManager.default.removeItem(at: decoded)
         try? FileManager.default.removeItem(at: thumbnails)
+        try? FileManager.default.removeItem(at: waveforms)
         try? FileManager.default.removeItem(at: staging)
     }
 

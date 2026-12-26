@@ -19,13 +19,12 @@ struct LyricsView: View {
                     VStack(spacing: 16) {
                         ContentUnavailableView(L("No Lyrics"), systemImage: "quote.bubble",
                                                description: Text(L("Import an LRC or TXT file, or type the text yourself.")))
-                        Button(L("Import File")) { importing = true }.buttonStyle(.brand)
+                        Button(L("Import File")) { importing = true }.buttonStyle(.glassProminent)
                         Button(L("Write Lyrics")) { editing = true }.buttonStyle(.glass)
                     }
                     .padding(.bottom, 40)
                 }
             }
-            .screenBackground()
             .navigationTitle(player.current?.title ?? L("Lyrics"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

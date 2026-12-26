@@ -121,15 +121,13 @@ struct NowPlayingView: View {
             GlassIconButton(symbol: "chevron.down", label: L("Close"), size: 40) { dismiss() }
                 .accessibilityIdentifier("closePlayer")
             Spacer()
-            Picker(L("Now Playing Style"), selection: $settings.playerStyle) {
-                Image(systemName: "square").accessibilityLabel(L("Classic")).tag(PlayerStyle.classic)
-                Image(systemName: "rectangle.portrait.fill").accessibilityLabel(L("Immersive")).tag(PlayerStyle.immersive)
-                Image(systemName: "waveform").accessibilityLabel(L("Visualizer")).tag(PlayerStyle.visualizer)
-            }
-            .pickerStyle(.segmented)
-            .frame(width: 150)
-            Spacer()
             Menu {
+                Picker(L("Now Playing Style"), selection: $settings.playerStyle) {
+                    Label(L("Classic"), systemImage: "square").tag(PlayerStyle.classic)
+                    Label(L("Immersive"), systemImage: "rectangle.portrait.fill").tag(PlayerStyle.immersive)
+                    Label(L("Visualizer"), systemImage: "waveform").tag(PlayerStyle.visualizer)
+                }
+                .pickerStyle(.inline)
                 if let track = player.current { TrackMenu(track: track) }
                 SleepTimerMenu()
                 Menu(L("Playback Speed"), systemImage: "speedometer") {
@@ -146,16 +144,17 @@ struct NowPlayingView: View {
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: .circle)
             .accessibilityLabel(L("Options"))
+            .accessibilityIdentifier("playerMenu")
         }
         .padding(.top, 8)
     }
 
     private func artwork(_ track: Track) -> some View {
-        ArtworkView(artworkID: track.artworkID, seed: track.album + track.artist, radius: 26)
+        ArtworkView(artworkID: track.artworkID, seed: track.album + track.artist, radius: 12)
             .id(track.id)
             .transition(.asymmetric(insertion: .scale(scale: 0.85).combined(with: .opacity), removal: .opacity))
             .shadow(color: .black.opacity(0.5), radius: 30, y: 18)
-            .scaleEffect(player.isPlaying ? 1 : 0.88)
+            .scaleEffect(player.isPlaying ? 1 : 0.84)
             .offset(x: dragX)
             .rotationEffect(.degrees(Double(dragX) / 40))
             .overlay {
@@ -197,7 +196,7 @@ struct NowPlayingView: View {
     private func titleRow(_ track: Track) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text(track.title).font(.title2.bold()).lineLimit(1).accessibilityIdentifier("trackTitle")
+                Text(track.title).font(.display(.title3)).lineLimit(1).accessibilityIdentifier("trackTitle")
                 Text(track.displayArtist).font(.title3).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
             }
             .contentTransition(.opacity)
@@ -210,7 +209,7 @@ struct NowPlayingView: View {
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(track.isFavorite ? Theme.secondaryAccent : Color.white)
+            .foregroundStyle(track.isFavorite ? Theme.love : Color.white)
             .accessibilityLabel(track.isFavorite ? L("Remove from Favorites") : L("Add to Favorites"))
         }
         .sensoryFeedback(.success, trigger: track.isFavorite) { old, new in !old && new }
@@ -266,9 +265,8 @@ struct VisualizerView: View {
             for (i, value) in bands.enumerated() {
                 let height = max(4, CGFloat(value) * size.height * 0.92)
                 let rect = CGRect(x: CGFloat(i) * step + step * 0.18, y: (size.height - height) / 2, width: step * 0.64, height: height)
-                let mix = Double(i) / Double(max(count - 1, 1))
-                let color = accent.mix(with: Theme.secondaryAccent, by: mix)
-                context.fill(Path(roundedRect: rect, cornerRadius: step * 0.32), with: .color(color))
+                // Louder bands turn lighter.
+                context.fill(Path(roundedRect: rect, cornerRadius: step * 0.32), with: .color(accent.mix(with: .white, by: Double(value) * 0.6)))
             }
         }
         .aspectRatio(1, contentMode: .fit)
@@ -305,7 +303,6 @@ struct QueueView: View {
                 }
             }
             .listStyle(.plain)
-            .screenBackground()
             .navigationTitle(L("Queue"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

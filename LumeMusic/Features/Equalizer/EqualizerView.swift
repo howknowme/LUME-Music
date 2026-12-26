@@ -46,13 +46,12 @@ struct EqualizerView: View {
                     CompareButton()
                     HStack {
                         Button(L("Reset")) { apply(Equalizer.presets[0]) }.buttonStyle(.glass)
-                        Button(L("Save Preset")) { naming = true }.buttonStyle(.brand)
+                        Button(L("Save Preset")) { naming = true }.buttonStyle(.glassProminent)
                     }
                     .controlSize(.large)
                 }
                 .padding(20)
             }
-            .screenBackground()
             .navigationTitle(L("Equalizer"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
@@ -136,7 +135,7 @@ private struct EQCurve: View {
                         Capsule().fill(.secondary.opacity(0.18)).frame(width: 3).position(x: column * (CGFloat(i) + 0.5), y: size.height / 2)
                     }
                     curve(points)
-                        .stroke(LinearGradient(colors: [accent, Theme.secondaryAccent], startPoint: .leading, endPoint: .trailing),
+                        .stroke(accent,
                                 style: StrokeStyle(lineWidth: 3, lineCap: .round))
                     ForEach(0..<points.count, id: \.self) { i in
                         Circle()

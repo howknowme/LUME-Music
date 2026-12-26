@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 import WidgetKit
 
-private let accent = Color(red: 0.55, green: 0.36, blue: 0.96)
+private let accent = Color(red: 0.545, green: 0.424, blue: 1)
 
 struct Entry: TimelineEntry {
     let date: Date
@@ -30,8 +30,8 @@ private struct Cover: View {
                 Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
             } else {
                 ZStack {
-                    LinearGradient(colors: [accent, Color(red: 0.51, green: 0.09, blue: 0.26)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                    Image(systemName: "waveform").font(.title2.weight(.semibold)).foregroundStyle(.white)
+                    Color(white: 0.17)
+                    Image(systemName: "waveform").font(.title2.weight(.semibold)).foregroundStyle(accent)
                 }
             }
         }
@@ -130,8 +130,7 @@ struct NowPlayingWidgetView: View {
 }
 
 private var widgetBackground: some View {
-    LinearGradient(colors: [Color(red: 0.16, green: 0.11, blue: 0.3), Color(red: 0.03, green: 0.03, blue: 0.04)],
-                   startPoint: .topLeading, endPoint: .bottomTrailing)
+    Color.black
 }
 
 struct NowPlayingWidget: Widget {

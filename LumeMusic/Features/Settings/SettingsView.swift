@@ -10,7 +10,7 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var settings = settings
         NavigationStack {
-            ThemedForm {
+            Form {
                 NavigationLink { AppearanceSettings() } label: { Label(L("Appearance"), systemImage: "paintbrush") }
                 NavigationLink { AudioSettings() } label: { Label(L("Audio"), systemImage: "speaker.wave.2") }
                 NavigationLink { LibrarySettings() } label: { Label(L("Library"), systemImage: "square.stack") }
@@ -27,7 +27,6 @@ struct SettingsView: View {
                     Text(L("LUME Music works entirely on this iPhone. No ads, accounts or tracking."))
                 }
             }
-            .screenBackground()
             .navigationTitle(L("Settings"))
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
@@ -42,7 +41,7 @@ private struct AppearanceSettings: View {
 
     var body: some View {
         @Bindable var settings = settings
-        ThemedForm {
+        Form {
             Section(L("Theme")) {
                 Picker(L("Theme"), selection: $settings.appearance) {
                     Text(L("System")).tag(AppearanceMode.system)
@@ -81,7 +80,6 @@ private struct AppearanceSettings: View {
                 iconRow(L("Mono"), "AppIconMono")
             }
         }
-        .screenBackground()
         .navigationTitle(L("Appearance"))
     }
 
@@ -107,7 +105,7 @@ private struct AudioSettings: View {
 
     var body: some View {
         @Bindable var settings = settings
-        ThemedForm {
+        Form {
             Button(L("Equalizer"), systemImage: "slider.vertical.3") { equalizer = true }
             Section {
                 LabeledContent(L("Crossfade"), value: settings.crossfade == 0 ? L("Off") : Lf("%d s", Int(settings.crossfade)))
@@ -123,7 +121,6 @@ private struct AudioSettings: View {
             SleepTimerMenu()
             if let remaining = player.sleepRemaining { LabeledContent(L("Sleep Timer"), value: TimeText.format(remaining)) }
         }
-        .screenBackground()
         .navigationTitle(L("Audio"))
         .sheet(isPresented: $equalizer) { EqualizerView() }
         .onChange(of: settings.crossfade) { player.applyAudioSettings() }
@@ -145,7 +142,7 @@ private struct LibrarySettings: View {
     @State private var busy = false
 
     var body: some View {
-        ThemedForm {
+        Form {
             Section(L("Add Music")) {
                 Button(L("Import from Files"), systemImage: "folder") { importing = true }
                 Button(L("Wi-Fi Transfer"), systemImage: "wifi") { transfer = true }
@@ -166,7 +163,6 @@ private struct LibrarySettings: View {
             }
             if busy { ProgressView() }
         }
-        .screenBackground()
         .navigationTitle(L("Library"))
         .fileImporter(isPresented: $importing, allowedContentTypes: UTType.lumeImportable, allowsMultipleSelection: true) { result in
             if case .success(let urls) = result { importer.start(urls) }
@@ -265,7 +261,6 @@ private struct DuplicatesView: View {
             }
         }
         .overlay { if groups.isEmpty { ContentUnavailableView(L("No Duplicates"), systemImage: "checkmark.circle") } }
-        .screenBackground()
         .navigationTitle(L("Find Duplicates"))
         .confirmationDialog(L("Delete from Library"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                             titleVisibility: .visible) {
@@ -284,7 +279,7 @@ private struct StorageSettings: View {
     @State private var free: Int64 = 0
 
     var body: some View {
-        ThemedForm {
+        Form {
             LabeledContent(L("Music"), value: Storage.format(music))
             LabeledContent(L("Covers"), value: Storage.format(covers))
             LabeledContent(L("Cache"), value: Storage.format(cache))
@@ -298,7 +293,6 @@ private struct StorageSettings: View {
                 Text(L("Only converted audio and thumbnails are removed. Your music is kept."))
             }
         }
-        .screenBackground()
         .navigationTitle(L("Storage"))
         .task { await measure() }
     }
@@ -318,7 +312,7 @@ private struct PrivacySettings: View {
 
     var body: some View {
         @Bindable var settings = settings
-        ThemedForm {
+        Form {
             Section {
                 Toggle(L("Collect Listening Statistics"), isOn: $settings.collectStatistics)
             } footer: {
@@ -327,21 +321,9 @@ private struct PrivacySettings: View {
             Button(L("Clear History and Statistics"), role: .destructive) { confirming = true }
             Button(L("Clear Search History")) { settings.searchHistory = [] }
         }
-        .screenBackground()
         .navigationTitle(L("Privacy"))
         .confirmationDialog(L("Clear History and Statistics"), isPresented: $confirming, titleVisibility: .visible) {
             Button(L("Clear"), role: .destructive) { library.clearHistory() }
-        }
-    }
-}
-
-/// A form whose cards share the app's violet surface.
-private struct ThemedForm<Content: View>: View {
-    @ViewBuilder let content: Content
-
-    var body: some View {
-        Form {
-            Group { content }.listRowBackground(Theme.surface.opacity(0.75))
         }
     }
 }

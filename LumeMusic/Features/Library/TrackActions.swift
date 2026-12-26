@@ -53,7 +53,7 @@ struct TrackRow: View {
             }
             Spacer(minLength: 8)
             if track.isFavorite {
-                Image(systemName: "heart.fill").font(.caption).foregroundStyle(accent).accessibilityLabel(L("Favorite"))
+                Image(systemName: "heart.fill").font(.caption).foregroundStyle(Theme.love).accessibilityLabel(L("Favorite"))
             }
             Text(TimeText.format(track.duration)).font(.caption.monospacedDigit()).foregroundStyle(Theme.secondaryText)
         }

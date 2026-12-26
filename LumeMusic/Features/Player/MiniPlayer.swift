@@ -46,7 +46,7 @@ struct MiniPlayer: View {
             .overlay(alignment: .bottom) {
                 GeometryReader { proxy in
                     Capsule()
-                        .fill(Theme.gradient(accent))
+                        .fill(accent)
                         .frame(width: proxy.size.width * (player.duration > 0 ? player.position / player.duration : 0), height: 2)
                 }
                 .frame(height: 2)
@@ -66,12 +66,14 @@ struct MiniPlayer: View {
                     }
                     withAnimation(.bouncy) { drag = 0 }
                 })
+        } else if library.tracks.isEmpty {
+            // A status, not a button: importing is offered by the screen above.
+            Text(L("Nothing Playing")).font(.subheadline).foregroundStyle(.secondary)
         } else {
             Button {
-                if library.tracks.isEmpty { ui.importerPresented = true } else { player.play(library.tracks, shuffle: true) }
+                player.play(library.tracks, shuffle: true)
             } label: {
-                Label(library.tracks.isEmpty ? L("Import Music") : L("Shuffle All"),
-                      systemImage: library.tracks.isEmpty ? "square.and.arrow.down" : "shuffle")
+                Label(L("Shuffle All"), systemImage: "shuffle")
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Rectangle())
