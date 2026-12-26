@@ -183,6 +183,43 @@ final class PlayerTests: XCTestCase {
         library.delete(library.tracks.map(\.id))
     }
 
+    /// Two tracks long enough for the second to be queued while the first still plays.
+    func testGaplessTransitionKeepsTime() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1))
+        let files = try [("gapless-a", 300.0), ("gapless-b", 500.0)].map { name, frequency -> URL in
+            let url = folder.appendingPathComponent(name + ".caf")
+            let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 8 * 44100))
+            buffer.frameLength = buffer.frameCapacity
+            for i in 0..<Int(buffer.frameLength) {
+                buffer.floatChannelData![0][i] = Float(sin(2 * Double.pi * frequency * Double(i) / 44100) * 0.2)
+            }
+            try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
+            return url
+        }
+        let library = LibraryStore(inMemory: true)
+        let importer = Importer(library: library)
+        importer.start(files)
+        await importer.wait()
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "gapless-tests"))
+        defaults.removePersistentDomain(forName: "gapless-tests")
+        let player = PlayerController(library: library, settings: AppSettings(defaults: defaults), defaults: defaults, silent: true)
+        let tracks = library.tracks.sorted { $0.title < $1.title }
+        XCTAssertEqual(tracks.count, 2)
+        player.play(tracks)
+        var trace: [String] = []
+        for _ in 0..<22 {
+            try await Task.sleep(for: .milliseconds(500))
+            trace.append("\(player.current?.title ?? "-") \(String(format: "%.1f", player.position))")
+        }
+        let story = trace.joined(separator: " | ")
+        XCTAssertEqual(player.current?.id, tracks.last?.id, story)
+        XCTAssertTrue((1.0...5.0).contains(player.position), story)
+        player.pause()
+        library.delete(tracks.map(\.id))
+    }
+
     func testEveryTranslationResolves() throws {
         for language in ["en", "ru", "ro"] {
             let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), language)

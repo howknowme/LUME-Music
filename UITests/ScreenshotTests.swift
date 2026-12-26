@@ -40,9 +40,13 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(button.waitForNonExistence(timeout: 5), "sheet stayed open")
     }
 
+    /// A tap on a menu that is still unfolding can miss, so the menu has to be seen closing.
     private func playerStyle(_ name: String) {
         tap(app.buttons["playerMenu"])
-        tap(app.buttons[name])
+        let item = app.buttons[name]
+        tap(item)
+        if !item.waitForNonExistence(timeout: 5) { item.tap() }
+        XCTAssertTrue(item.waitForNonExistence(timeout: 5), "menu stayed open")
     }
 
     func testOnboarding() {
@@ -87,6 +91,7 @@ final class ScreenshotTests: XCTestCase {
         shot("11-immersive")
         playerStyle("Classic")
         tap(element("closePlayer"))
+        XCTAssertTrue(element("closePlayer").waitForNonExistence(timeout: 10), "player stayed open")
 
         tap(app.tabBars.buttons["Playlists"])
         shot("12-playlists")
