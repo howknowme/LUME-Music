@@ -1,16 +1,16 @@
 == Test results
 passed=13 failed=0
-Test Case '-[LumeMusicTests.FormatPlaybackTests testEqualizerChangesTheSignal]' passed (0.118 seconds).
-Test Case '-[LumeMusicTests.FormatPlaybackTests testEveryFormatDecodesToAudibleSamples]' passed (0.351 seconds).
-Test Case '-[LumeMusicTests.ImportTests testBulkImportDuplicatesDamagedAndLyrics]' passed (0.348 seconds).
-Test Case '-[LumeMusicTests.ImportTests testPlaylistsBackupAndM3U]' passed (0.044 seconds).
-Test Case '-[LumeMusicTests.ImportTests testWiFiTransferEndToEnd]' passed (0.307 seconds).
-Test Case '-[LumeMusicTests.ImportTests testZipImport]' passed (0.052 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testEveryTranslationResolves]' passed (0.003 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testGaplessTransitionKeepsTime]' passed (11.477 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testPlaysAdvancesAndRestores]' passed (3.148 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testMainScreens]' passed (219.143 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testOnboarding]' passed (33.396 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (116.229 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (38.619 seconds).
+Test Case '-[LumeMusicTests.FormatPlaybackTests testEqualizerChangesTheSignal]' passed (0.084 seconds).
+Test Case '-[LumeMusicTests.FormatPlaybackTests testEveryFormatDecodesToAudibleSamples]' passed (0.297 seconds).
+Test Case '-[LumeMusicTests.ImportTests testBulkImportDuplicatesDamagedAndLyrics]' passed (0.434 seconds).
+Test Case '-[LumeMusicTests.ImportTests testPlaylistsBackupAndM3U]' passed (0.045 seconds).
+Test Case '-[LumeMusicTests.ImportTests testWiFiTransferEndToEnd]' passed (0.272 seconds).
+Test Case '-[LumeMusicTests.ImportTests testZipImport]' passed (0.040 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testEveryTranslationResolves]' passed (0.006 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testGaplessTransitionKeepsTime]' passed (12.695 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testPlaysAdvancesAndRestores]' passed (3.089 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testMainScreens]' passed (192.990 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testOnboarding]' passed (11.956 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (63.439 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (22.446 seconds).
 
