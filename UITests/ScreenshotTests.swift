@@ -131,7 +131,7 @@ final class ScreenshotTests: XCTestCase {
         field.typeText("youtube.com/watch")
         tap(app.buttons["findMusic"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'YouTube'")).firstMatch.waitForExistence(timeout: 5))
-        shot("17b-link")
+        shot("20-link")
     }
 
     func testRussianAndRomanian() {
