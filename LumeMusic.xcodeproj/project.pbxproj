@@ -64,6 +64,7 @@
 		E83E57B88B9F1E0784130D59 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 605967A5F10E1AD5A6F66050 /* Assets.xcassets */; };
 		EFA81EE9E778C75FB0899373 /* LumeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 18262E3AF87DDE26BBD8C44F /* LumeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F005AE515B53653AE62C0439 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C7FCAF0D5106AF47438051 /* RootView.swift */; };
+		FDF00B78ABCFA038515D3C1B /* Waveform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9273DC1974AB3ED2E9BA4528 /* Waveform.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -143,6 +144,7 @@
 		80C9E88FD278F19EA8AB3C77 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8B4E8DC3ECF21F355511E3F5 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
 		8F8E1AB024EF2343484F8439 /* MetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataReader.swift; sourceTree = "<group>"; };
+		9273DC1974AB3ED2E9BA4528 /* Waveform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Waveform.swift; sourceTree = "<group>"; };
 		9389AC2A2BF41160CFF8F97C /* LumeMusicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LumeMusicApp.swift; sourceTree = "<group>"; };
 		97CD003D2F7509E0CAF7C20E /* MetadataEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataEditor.swift; sourceTree = "<group>"; };
 		98281AC36F138BC6636F8E87 /* TransferServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferServer.swift; sourceTree = "<group>"; };
@@ -363,6 +365,7 @@
 				421BD86DAA20CEF0187F9930 /* AmbientBackground.swift */,
 				5C49E9B6DD86D15A4E3B0D11 /* ArtworkView.swift */,
 				A1D513AB42F2F0DCA812E776 /* Components.swift */,
+				9273DC1974AB3ED2E9BA4528 /* Waveform.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -747,6 +750,7 @@
 				76D793254E55A93F9AE085C8 /* TrackActions.swift in Sources */,
 				9EDEC34B305B35728739D515 /* TransferServer.swift in Sources */,
 				2729D3F51C63DE8722158644 /* TransferView.swift in Sources */,
+				FDF00B78ABCFA038515D3C1B /* Waveform.swift in Sources */,
 				AAB6DF972906E96FBBE3F874 /* WidgetShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

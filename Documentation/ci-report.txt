@@ -1,15 +1,15 @@
 == Test results
 passed=12 failed=0
-Test Case '-[LumeMusicTests.FormatPlaybackTests testEqualizerChangesTheSignal]' passed (0.092 seconds).
-Test Case '-[LumeMusicTests.FormatPlaybackTests testEveryFormatDecodesToAudibleSamples]' passed (0.285 seconds).
-Test Case '-[LumeMusicTests.ImportTests testBulkImportDuplicatesDamagedAndLyrics]' passed (0.233 seconds).
-Test Case '-[LumeMusicTests.ImportTests testPlaylistsBackupAndM3U]' passed (0.317 seconds).
-Test Case '-[LumeMusicTests.ImportTests testWiFiTransferEndToEnd]' passed (0.289 seconds).
-Test Case '-[LumeMusicTests.ImportTests testZipImport]' passed (0.053 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testEveryTranslationResolves]' passed (0.003 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testPlaysAdvancesAndRestores]' passed (3.233 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testMainScreens]' passed (190.550 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testOnboarding]' passed (17.696 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (52.005 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (44.195 seconds).
+Test Case '-[LumeMusicTests.FormatPlaybackTests testEqualizerChangesTheSignal]' passed (0.129 seconds).
+Test Case '-[LumeMusicTests.FormatPlaybackTests testEveryFormatDecodesToAudibleSamples]' passed (0.326 seconds).
+Test Case '-[LumeMusicTests.ImportTests testBulkImportDuplicatesDamagedAndLyrics]' passed (0.194 seconds).
+Test Case '-[LumeMusicTests.ImportTests testPlaylistsBackupAndM3U]' passed (0.042 seconds).
+Test Case '-[LumeMusicTests.ImportTests testWiFiTransferEndToEnd]' passed (0.234 seconds).
+Test Case '-[LumeMusicTests.ImportTests testZipImport]' passed (0.022 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testEveryTranslationResolves]' passed (0.002 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testPlaysAdvancesAndRestores]' passed (3.065 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testMainScreens]' passed (267.132 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testOnboarding]' passed (86.816 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (85.266 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (35.777 seconds).
 
