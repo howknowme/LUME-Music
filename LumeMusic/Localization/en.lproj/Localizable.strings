@@ -1,3 +1,5 @@
+"%@ does not allow apps to download its music. If you bought the track or its author offers a file, paste that link." = "%@ does not allow apps to download its music. If you bought the track or its author offers a file, paste that link.";
+"%d could not be downloaded" = "%d could not be downloaded";
 "%d days" = "%d days";
 "%d minutes" = "%d minutes";
 "%d plays" = "%d plays";
@@ -6,7 +8,6 @@
 "1 day" = "1 day";
 "1 play" = "1 play";
 "1 song" = "1 song";
-"A direct link to an audio file or ZIP that you have the right to download." = "A direct link to an audio file or ZIP that you have the right to download.";
 "Accent Color" = "Accent Color";
 "Access Code" = "Access Code";
 "Actions" = "Actions";
@@ -69,11 +70,14 @@
 "Delete Playlist?" = "Delete Playlist?";
 "Delete from Library" = "Delete from Library";
 "Description" = "Description";
+"Deselect All" = "Deselect All";
 "Done" = "Done";
 "Double-tap a cover to add it." = "Double-tap a cover to add it.";
 "Download" = "Download";
-"Download failed. Use a direct https link to an audio file." = "Download failed. Use a direct https link to an audio file.";
+"Download %d" = "Download %d";
+"Download failed. Check the link and your connection." = "Download failed. Check the link and your connection.";
 "Download from Link" = "Download from Link";
+"Downloading %d of %d" = "Downloading %d of %d";
 "Duplicate" = "Duplicate";
 "Duration" = "Duration";
 "Edit Info" = "Edit Info";
@@ -91,11 +95,13 @@
 "File Size" = "File Size";
 "File is damaged" = "File is damaged";
 "Find Duplicates" = "Find Duplicates";
+"Find Music" = "Find Music";
 "Flat" = "Flat";
 "Focus" = "Focus";
 "Folders" = "Folders";
 "Forgotten Gems" = "Forgotten Gems";
 "Format" = "Format";
+"Found Files" = "Found Files";
 "Free Space" = "Free Space";
 "Gapless Playback" = "Gapless Playback";
 "Genre" = "Genre";
@@ -143,6 +149,7 @@
 "No Favorites Yet" = "No Favorites Yet";
 "No Listening Yet" = "No Listening Yet";
 "No Lyrics" = "No Lyrics";
+"No downloadable audio at this link." = "No downloadable audio at this link.";
 "Not Played Lately" = "Not Played Lately";
 "Not enough free space" = "Not enough free space";
 "Nothing Here Yet" = "Nothing Here Yet";
@@ -196,6 +203,7 @@
 "Search" = "Search";
 "See All" = "See All";
 "Select" = "Select";
+"Select All" = "Select All";
 "Session ends in" = "Session ends in";
 "Settings" = "Settings";
 "Share File" = "Share File";
@@ -222,6 +230,7 @@
 "The files will be removed from this iPhone." = "The files will be removed from this iPhone.";
 "The queue is empty." = "The queue is empty.";
 "Theme" = "Theme";
+"This does not look like a link." = "This does not look like a link.";
 "Title" = "Title";
 "Top Albums" = "Top Albums";
 "Top Artists" = "Top Artists";
@@ -243,6 +252,7 @@
 "Volume Normalization" = "Volume Normalization";
 "Week" = "Week";
 "Wi-Fi Transfer" = "Wi-Fi Transfer";
+"Works with direct files and ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, podcast feeds and pages with download links. Download only what you have the right to keep." = "Works with direct files and ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, podcast feeds and pages with download links. Download only what you have the right to keep.";
 "Write Lyrics" = "Write Lyrics";
 "Year" = "Year";
 "Your Top Artist" = "Your Top Artist";

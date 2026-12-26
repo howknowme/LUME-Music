@@ -1,0 +1,26 @@
+name: Link check
+# A real request to archive.org, so it runs only when the link code changes.
+on:
+  push:
+    branches: ["main", "claude/**"]
+    paths: ["Packages/LumeCore/Sources/LumeCore/Links.swift", ".github/workflows/links.yml"]
+  workflow_dispatch:
+
+jobs:
+  archive:
+    name: Internet Archive (live)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find and download a real file
+        shell: bash
+        working-directory: Packages/LumeCore
+        run: |
+          command -v curl >/dev/null || { apt-get update && apt-get install -y curl; }
+          curl -sSfL https://archive.org/metadata/testmp3testfile -o /tmp/item.json
+          LUME_ARCHIVE_JSON=/tmp/item.json swift test --filter LinkTests | tee /tmp/out.txt
+          url=$(grep -m1 '^LIVE ' /tmp/out.txt | cut -d' ' -f2)
+          curl -sSfL "$url" -o /tmp/track
+          test "$(stat -c%s /tmp/track)" -gt 10000

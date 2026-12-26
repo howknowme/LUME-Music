@@ -7,6 +7,7 @@ struct LibraryView: View {
     @Environment(UIState.self) private var ui
     @Environment(Importer.self) private var importer
     @State private var showTransfer = false
+    @State private var showLink = false
 
     var body: some View {
         ScrollView {
@@ -30,10 +31,12 @@ struct LibraryView: View {
                 Menu(L("Add Music"), systemImage: "plus") {
                     Button(L("Import from Files"), systemImage: "folder") { ui.importerPresented = true }
                     Button(L("Wi-Fi Transfer"), systemImage: "wifi") { showTransfer = true }
+                    Button(L("Download from Link"), systemImage: "link") { showLink = true }
                 }
             }
         }
         .sheet(isPresented: $showTransfer) { TransferView() }
+        .sheet(isPresented: $showLink) { LinkImportView() }
     }
 
     private func row(_ route: Route, _ id: String, _ title: String, _ symbol: String, _ count: Int?) -> some View {

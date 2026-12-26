@@ -1,3 +1,5 @@
+"%@ does not allow apps to download its music. If you bought the track or its author offers a file, paste that link." = "%@ не разрешает приложениям скачивать музыку. Если вы купили трек или автор выложил файл, вставьте ту ссылку.";
+"%d could not be downloaded" = "Не скачалось: %d";
 "%d days" = "%d дн.";
 "%d minutes" = "%d мин";
 "%d plays" = "%d прослушиваний";
@@ -6,7 +8,6 @@
 "1 day" = "1 день";
 "1 play" = "1 прослушивание";
 "1 song" = "1 трек";
-"A direct link to an audio file or ZIP that you have the right to download." = "Прямая ссылка на аудиофайл или ZIP, который вы имеете право скачать.";
 "Accent Color" = "Акцентный цвет";
 "Access Code" = "Код доступа";
 "Actions" = "Действия";
@@ -69,11 +70,14 @@
 "Delete Playlist?" = "Удалить плейлист?";
 "Delete from Library" = "Удалить из библиотеки";
 "Description" = "Описание";
+"Deselect All" = "Снять выбор";
 "Done" = "Готово";
 "Double-tap a cover to add it." = "Дважды коснитесь обложки, чтобы добавить.";
 "Download" = "Скачать";
-"Download failed. Use a direct https link to an audio file." = "Не удалось скачать. Нужна прямая https-ссылка на аудиофайл.";
+"Download %d" = "Скачать (%d)";
+"Download failed. Check the link and your connection." = "Не удалось скачать. Проверьте ссылку и интернет.";
 "Download from Link" = "Скачать по ссылке";
+"Downloading %d of %d" = "Скачивается %d из %d";
 "Duplicate" = "Дублировать";
 "Duration" = "Длительность";
 "Edit Info" = "Изменить сведения";
@@ -91,11 +95,13 @@
 "File Size" = "Размер файла";
 "File is damaged" = "Файл повреждён";
 "Find Duplicates" = "Поиск дубликатов";
+"Find Music" = "Найти музыку";
 "Flat" = "Ровный";
 "Focus" = "Концентрация";
 "Folders" = "Папки";
 "Forgotten Gems" = "Забытые композиции";
 "Format" = "Формат";
+"Found Files" = "Найденные файлы";
 "Free Space" = "Свободное место";
 "Gapless Playback" = "Без пауз между треками";
 "Genre" = "Жанр";
@@ -143,6 +149,7 @@
 "No Favorites Yet" = "В избранном пока пусто";
 "No Listening Yet" = "Пока нет прослушиваний";
 "No Lyrics" = "Текста нет";
+"No downloadable audio at this link." = "По этой ссылке нет файлов для скачивания.";
 "Not Played Lately" = "Давно не слушали";
 "Not enough free space" = "Недостаточно свободного места";
 "Nothing Here Yet" = "Здесь пока пусто";
@@ -196,6 +203,7 @@
 "Search" = "Поиск";
 "See All" = "Все";
 "Select" = "Выбрать";
+"Select All" = "Выбрать все";
 "Session ends in" = "Сессия закончится через";
 "Settings" = "Настройки";
 "Share File" = "Поделиться файлом";
@@ -222,6 +230,7 @@
 "The files will be removed from this iPhone." = "Файлы будут удалены с этого iPhone.";
 "The queue is empty." = "Очередь пуста.";
 "Theme" = "Тема";
+"This does not look like a link." = "Это не похоже на ссылку.";
 "Title" = "Название";
 "Top Albums" = "Топ альбомов";
 "Top Artists" = "Топ исполнителей";
@@ -243,6 +252,7 @@
 "Volume Normalization" = "Нормализация громкости";
 "Week" = "Неделя";
 "Wi-Fi Transfer" = "Передача по Wi-Fi";
+"Works with direct files and ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, podcast feeds and pages with download links. Download only what you have the right to keep." = "Подходят прямые ссылки на файлы и ZIP, Internet Archive, Яндекс Диск, Google Диск, Dropbox, ленты подкастов и страницы со ссылками на скачивание. Скачивайте только то, что вправе сохранить.";
 "Write Lyrics" = "Написать текст";
 "Year" = "Год";
 "Your Top Artist" = "Ваш главный исполнитель";

@@ -1,3 +1,5 @@
+"%@ does not allow apps to download its music. If you bought the track or its author offers a file, paste that link." = "%@ nu permite aplicațiilor să îi descarce muzica. Dacă ai cumpărat piesa sau autorul oferă un fișier, lipește acel link.";
+"%d could not be downloaded" = "Nedescărcate: %d";
 "%d days" = "%d zile";
 "%d minutes" = "%d minute";
 "%d plays" = "%d redări";
@@ -6,7 +8,6 @@
 "1 day" = "1 zi";
 "1 play" = "1 redare";
 "1 song" = "1 piesă";
-"A direct link to an audio file or ZIP that you have the right to download." = "Un link direct către un fișier audio sau ZIP pe care ai dreptul să îl descarci.";
 "Accent Color" = "Culoare de accent";
 "Access Code" = "Cod de acces";
 "Actions" = "Acțiuni";
@@ -69,11 +70,14 @@
 "Delete Playlist?" = "Ștergi playlistul?";
 "Delete from Library" = "Șterge din bibliotecă";
 "Description" = "Descriere";
+"Deselect All" = "Deselectează tot";
 "Done" = "Gata";
 "Double-tap a cover to add it." = "Atinge de două ori coperta pentru a adăuga.";
 "Download" = "Descarcă";
-"Download failed. Use a direct https link to an audio file." = "Descărcarea a eșuat. Folosește un link https direct către un fișier audio.";
+"Download %d" = "Descarcă (%d)";
+"Download failed. Check the link and your connection." = "Descărcarea a eșuat. Verifică linkul și conexiunea.";
 "Download from Link" = "Descarcă din link";
+"Downloading %d of %d" = "Se descarcă %d din %d";
 "Duplicate" = "Duplică";
 "Duration" = "Durată";
 "Edit Info" = "Editează informațiile";
@@ -91,11 +95,13 @@
 "File Size" = "Dimensiune";
 "File is damaged" = "Fișierul este deteriorat";
 "Find Duplicates" = "Găsește duplicate";
+"Find Music" = "Caută muzică";
 "Flat" = "Plat";
 "Focus" = "Concentrare";
 "Folders" = "Dosare";
 "Forgotten Gems" = "Piese uitate";
 "Format" = "Format";
+"Found Files" = "Fișiere găsite";
 "Free Space" = "Spațiu liber";
 "Gapless Playback" = "Redare fără pauze";
 "Genre" = "Gen";
@@ -143,6 +149,7 @@
 "No Favorites Yet" = "Încă nu ai favorite";
 "No Listening Yet" = "Încă nu ai ascultat nimic";
 "No Lyrics" = "Fără versuri";
+"No downloadable audio at this link." = "La acest link nu există fișiere audio de descărcat.";
 "Not Played Lately" = "Neascultate de mult";
 "Not enough free space" = "Spațiu insuficient";
 "Nothing Here Yet" = "Încă nu e nimic aici";
@@ -196,6 +203,7 @@
 "Search" = "Căutare";
 "See All" = "Vezi tot";
 "Select" = "Selectează";
+"Select All" = "Selectează tot";
 "Session ends in" = "Sesiunea expiră în";
 "Settings" = "Setări";
 "Share File" = "Partajează fișierul";
@@ -222,6 +230,7 @@
 "The files will be removed from this iPhone." = "Fișierele vor fi șterse de pe acest iPhone.";
 "The queue is empty." = "Coada este goală.";
 "Theme" = "Temă";
+"This does not look like a link." = "Acesta nu pare a fi un link.";
 "Title" = "Titlu";
 "Top Albums" = "Top albume";
 "Top Artists" = "Top artiști";
@@ -243,6 +252,7 @@
 "Volume Normalization" = "Normalizarea volumului";
 "Week" = "Săptămână";
 "Wi-Fi Transfer" = "Transfer Wi-Fi";
+"Works with direct files and ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, podcast feeds and pages with download links. Download only what you have the right to keep." = "Funcționează cu fișiere directe și ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, fluxuri de podcast și pagini cu linkuri de descărcare. Descarcă doar ce ai dreptul să păstrezi.";
 "Write Lyrics" = "Scrie versurile";
 "Year" = "An";
 "Your Top Artist" = "Artistul tău de top";

@@ -136,7 +136,6 @@ private struct LibrarySettings: View {
     @State private var transfer = false
     @State private var restoring = false
     @State private var downloading = false
-    @State private var link = ""
     @State private var shared: URL?
     @State private var message: String?
     @State private var busy = false
@@ -176,29 +175,10 @@ private struct LibrarySettings: View {
             }
         }
         .sheet(isPresented: $transfer) { TransferView() }
+        .sheet(isPresented: $downloading) { LinkImportView() }
         .sheet(item: $shared) { ShareSheet(url: $0) }
-        .alert(L("Download from Link"), isPresented: $downloading) {
-            TextField("https://…", text: $link).keyboardType(.URL).textInputAutocapitalization(.never)
-            Button(L("Download")) { Task { await download() } }
-            Button(L("Cancel"), role: .cancel) {}
-        } message: {
-            Text(L("A direct link to an audio file or ZIP that you have the right to download."))
-        }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK") {}
-        }
-    }
-
-    private func download() async {
-        busy = true
-        defer { busy = false }
-        do {
-            importer.start([try await LinkDownloader.download(link)])
-            link = ""
-            await importer.wait()
-            message = Lf("Added %d songs", importer.added)
-        } catch {
-            message = L("Download failed. Use a direct https link to an audio file.")
         }
     }
 

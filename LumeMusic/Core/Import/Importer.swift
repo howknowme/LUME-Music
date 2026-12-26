@@ -194,6 +194,12 @@ final class Importer {
         let owned = [Storage.staging, inbox, FileManager.default.temporaryDirectory]
         if owned.contains(where: { path.hasPrefix($0.standardizedFileURL.path + "/") }) {
             try? FileManager.default.removeItem(at: url)
+            // A link download sits alone in its own folder.
+            let folder = url.deletingLastPathComponent()
+            if folder.deletingLastPathComponent().standardizedFileURL.path == Storage.staging.standardizedFileURL.path,
+               (try? FileManager.default.contentsOfDirectory(atPath: folder.path))?.isEmpty == true {
+                try? FileManager.default.removeItem(at: folder)
+            }
         }
     }
 
@@ -283,20 +289,5 @@ private struct FileCollector {
                 if AudioFormat.supportedExtensions.contains(ext) || Self.extras.contains(ext) { add(item, folder: folder) }
             }
         }
-    }
-}
-
-/// Downloads a direct link to an audio file or archive chosen by the user.
-enum LinkDownloader {
-    static func download(_ link: String) async throws -> URL {
-        guard let url = URL(string: link.trimmingCharacters(in: .whitespacesAndNewlines)),
-              url.scheme == "https" else { throw ImportFailure.unsupported }
-        let (temp, response) = try await URLSession.shared.download(from: url)
-        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { throw ImportFailure.copyFailed }
-        let name = PathSafety.safeFileName(response.suggestedFilename ?? url.lastPathComponent) ?? "download"
-        let target = Storage.staging.appendingPathComponent(name)
-        try? FileManager.default.removeItem(at: target)
-        try FileManager.default.moveItem(at: temp, to: target)
-        return target
     }
 }

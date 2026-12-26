@@ -3,7 +3,6 @@
 %d plays|%d прослушиваний|%d redări
 %d s|%d с|%d s
 %d songs|Треков: %d|%d piese
-A direct link to an audio file or ZIP that you have the right to download.|Прямая ссылка на аудиофайл или ZIP, который вы имеете право скачать.|Un link direct către un fișier audio sau ZIP pe care ai dreptul să îl descarci.
 Accent Color|Акцентный цвет|Culoare de accent
 Access Code|Код доступа|Cod de acces
 Actions|Действия|Acțiuni
@@ -68,7 +67,6 @@ Description|Описание|Descriere
 Done|Готово|Gata
 Double-tap a cover to add it.|Дважды коснитесь обложки, чтобы добавить.|Atinge de două ori coperta pentru a adăuga.
 Download|Скачать|Descarcă
-Download failed. Use a direct https link to an audio file.|Не удалось скачать. Нужна прямая https-ссылка на аудиофайл.|Descărcarea a eșuat. Folosește un link https direct către un fișier audio.
 Download from Link|Скачать по ссылке|Descarcă din link
 Duplicate|Дублировать|Duplică
 Duration|Длительность|Durată
@@ -249,3 +247,15 @@ Play Playlist|Слушать плейлист|Redă playlistul
 1 song|1 трек|1 piesă
 1 play|1 прослушивание|1 redare
 1 day|1 день|1 zi
+This does not look like a link.|Это не похоже на ссылку.|Acesta nu pare a fi un link.
+%@ does not allow apps to download its music. If you bought the track or its author offers a file, paste that link.|%@ не разрешает приложениям скачивать музыку. Если вы купили трек или автор выложил файл, вставьте ту ссылку.|%@ nu permite aplicațiilor să îi descarce muzica. Dacă ai cumpărat piesa sau autorul oferă un fișier, lipește acel link.
+No downloadable audio at this link.|По этой ссылке нет файлов для скачивания.|La acest link nu există fișiere audio de descărcat.
+Download failed. Check the link and your connection.|Не удалось скачать. Проверьте ссылку и интернет.|Descărcarea a eșuat. Verifică linkul și conexiunea.
+Find Music|Найти музыку|Caută muzică
+Works with direct files and ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, podcast feeds and pages with download links. Download only what you have the right to keep.|Подходят прямые ссылки на файлы и ZIP, Internet Archive, Яндекс Диск, Google Диск, Dropbox, ленты подкастов и страницы со ссылками на скачивание. Скачивайте только то, что вправе сохранить.|Funcționează cu fișiere directe și ZIP, Internet Archive, Yandex Disk, Google Drive, Dropbox, fluxuri de podcast și pagini cu linkuri de descărcare. Descarcă doar ce ai dreptul să păstrezi.
+Select All|Выбрать все|Selectează tot
+Deselect All|Снять выбор|Deselectează tot
+Found Files|Найденные файлы|Fișiere găsite
+Download %d|Скачать (%d)|Descarcă (%d)
+Downloading %d of %d|Скачивается %d из %d|Se descarcă %d din %d
+%d could not be downloaded|Не скачалось: %d|Nedescărcate: %d

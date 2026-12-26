@@ -121,6 +121,17 @@ final class ScreenshotTests: XCTestCase {
         tap(app.buttons["Wi-Fi Transfer"])
         XCTAssertTrue(element("transferCode").waitForExistence(timeout: 10))
         shot("17-transfer")
+        tap(app.buttons["Done"].firstMatch)
+
+        // A closed service is refused without touching the network.
+        tap(app.buttons["Add Music"])
+        tap(app.buttons["Download from Link"])
+        let field = app.textFields["linkField"]
+        tap(field)
+        field.typeText("youtube.com/watch")
+        tap(app.buttons["findMusic"])
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'YouTube'")).firstMatch.waitForExistence(timeout: 5))
+        shot("17b-link")
     }
 
     func testRussianAndRomanian() {
