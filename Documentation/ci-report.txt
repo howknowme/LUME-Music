@@ -1,86 +1,15 @@
-== Test failures
-LUME-Music/LUME-Music/UITests/ScreenshotTests.swift:62: error: -[LumeMusicUITests.ScreenshotTests testMainScreens] : XCTAssertTrue failed - "Phonk" Button
-
-== Errors
-** TEST FAILED **
-
 == Test results
-passed=11 failed=1
-Test Case '-[LumeMusicTests.FormatPlaybackTests testEqualizerChangesTheSignal]' passed (0.065 seconds).
-Test Case '-[LumeMusicTests.FormatPlaybackTests testEveryFormatDecodesToAudibleSamples]' passed (0.211 seconds).
-Test Case '-[LumeMusicTests.ImportTests testBulkImportDuplicatesDamagedAndLyrics]' passed (1.448 seconds).
-Test Case '-[LumeMusicTests.ImportTests testPlaylistsBackupAndM3U]' passed (0.033 seconds).
-Test Case '-[LumeMusicTests.ImportTests testWiFiTransferEndToEnd]' passed (0.241 seconds).
-Test Case '-[LumeMusicTests.ImportTests testZipImport]' passed (0.027 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testEveryTranslationResolves]' passed (0.002 seconds).
-Test Case '-[LumeMusicTests.PlayerTests testPlaysAdvancesAndRestores]' passed (3.058 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testMainScreens]' failed (124.025 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testOnboarding]' passed (21.714 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (50.023 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (31.128 seconds).
-
-== Log tail
-t =    42.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Wi-Fi Transfer" Button`
-t =    42.10s         Checking existence of `"Wi-Fi Transfer" Button`
-t =    42.45s Tap "Wi-Fi Transfer" Button
-t =    42.45s     Wait for com.howknowme.lume to idle
-t =    42.46s     Find the "Wi-Fi Transfer" Button
-t =    42.59s     Check for interrupting elements affecting "wifi" Button
-t =    42.75s     Synthesize event
-t =    43.07s     Wait for com.howknowme.lume to idle
-t =    45.28s Waiting 10.0s for "transferCode" Any to exist
-t =    46.33s     Checking `Expect predicate `existsNoRetry == 1` for object "transferCode" Any`
-t =    46.33s         Checking existence of `"transferCode" Any`
-t =    49.24s Added attachment named '17-transfer'
-t =    49.24s Tear Down
-Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (50.023 seconds).
-Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' started.
-t =     0.00s Start Test at 2026-12-26 16:27:53.882
-t =     0.10s Set Up
-t =     0.12s Open com.howknowme.lume
-t =     0.12s     Launch com.howknowme.lume
-t =     0.13s         Terminate com.howknowme.lume:12847
-2026-12-26 16:27:58.132 xcodebuild[2209:11897] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2026-12-26 16:27:58.132 xcodebuild[2209:11897] [MT] IDELaunchParametersSnapshot: no debugger version
-t =     6.75s         Setting up automation session
-t =    11.46s         Wait for com.howknowme.lume to idle
-t =    14.66s Waiting 30.0s for "Главная" Button to exist
-t =    15.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Главная" Button`
-t =    15.67s         Checking existence of `"Главная" Button`
-t =    18.61s Added attachment named '18-home-ru'
-t =    18.61s Terminate com.howknowme.lume:13930
-t =    19.64s Open com.howknowme.lume
-t =    19.64s     Launch com.howknowme.lume
-2026-12-26 16:28:13.536 xcodebuild[2209:11897] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2026-12-26 16:28:13.536 xcodebuild[2209:11897] [MT] IDELaunchParametersSnapshot: no debugger version
-t =    20.78s         Setting up automation session
-t =    24.65s         Wait for com.howknowme.lume to idle
-t =    27.50s Waiting 30.0s for "Acasă" Button to exist
-t =    28.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Acasă" Button`
-t =    28.54s         Checking existence of `"Acasă" Button`
-t =    30.69s Added attachment named '19-home-ro'
-t =    30.69s Tear Down
-Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (31.128 seconds).
-Test Suite 'ScreenshotTests' failed at 2026-12-26 16:28:25.010.
-Executed 4 tests, with 1 failure (0 unexpected) in 226.890 (226.897) seconds
-Test Suite 'LumeMusicUITests.xctest' failed at 2026-12-26 16:28:25.011.
-Executed 4 tests, with 1 failure (0 unexpected) in 226.890 (226.898) seconds
-Test Suite 'All tests' failed at 2026-12-26 16:28:25.011.
-Executed 4 tests, with 1 failure (0 unexpected) in 226.890 (226.899) seconds
-2026-12-26 16:29:33.163 xcodebuild[2209:11897] [MT] IDETestOperationsObserverDebug: 369.501 elapsed -- Testing started completed.
-2026-12-26 16:29:33.163 xcodebuild[2209:11897] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-26 16:29:33.163 xcodebuild[2209:11897] [MT] IDETestOperationsObserverDebug: 369.501 sec, +369.501 sec -- end
-
-Test session results, code coverage, and logs:
-LUME-Music/LUME-Music/build/Tests.xcresult
-
-Failing tests:
-ScreenshotTests.testMainScreens()
-
-** TEST FAILED **
-
-Testing started
-
-== Test results
-passed=0 failed=0
+passed=12 failed=0
+Test Case '-[LumeMusicTests.FormatPlaybackTests testEqualizerChangesTheSignal]' passed (0.092 seconds).
+Test Case '-[LumeMusicTests.FormatPlaybackTests testEveryFormatDecodesToAudibleSamples]' passed (0.285 seconds).
+Test Case '-[LumeMusicTests.ImportTests testBulkImportDuplicatesDamagedAndLyrics]' passed (0.233 seconds).
+Test Case '-[LumeMusicTests.ImportTests testPlaylistsBackupAndM3U]' passed (0.317 seconds).
+Test Case '-[LumeMusicTests.ImportTests testWiFiTransferEndToEnd]' passed (0.289 seconds).
+Test Case '-[LumeMusicTests.ImportTests testZipImport]' passed (0.053 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testEveryTranslationResolves]' passed (0.003 seconds).
+Test Case '-[LumeMusicTests.PlayerTests testPlaysAdvancesAndRestores]' passed (3.233 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testMainScreens]' passed (190.550 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testOnboarding]' passed (17.696 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testRecapSettingsAndTransfer]' passed (52.005 seconds).
+Test Case '-[LumeMusicUITests.ScreenshotTests testRussianAndRomanian]' passed (44.195 seconds).
 
