@@ -194,7 +194,7 @@ struct GroupListView: View {
                     }
                     VStack(alignment: .leading) {
                         Text(group.name).font(.body.weight(.medium)).lineLimit(1)
-                        Text(Lf("%d songs", group.trackIDs.count)).font(.subheadline).foregroundStyle(Theme.secondaryText)
+                        Text(songCount(group.trackIDs.count)).font(.subheadline).foregroundStyle(Theme.secondaryText)
                     }
                 }
             }

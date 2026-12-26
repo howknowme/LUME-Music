@@ -166,7 +166,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 5) {
                 MixCover(tracks: tracks).frame(width: 150, height: 150)
                 Text(title).font(.subheadline).lineLimit(1)
-                Text(Lf("%d songs", tracks.count)).font(.subheadline).foregroundStyle(Theme.secondaryText)
+                Text(songCount(tracks.count)).font(.subheadline).foregroundStyle(Theme.secondaryText)
             }
             .frame(width: 150, alignment: .leading)
         }

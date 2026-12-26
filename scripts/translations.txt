@@ -246,3 +246,6 @@ Previous Track|Предыдущий трек|Piesa anterioară
 Play Favorites|Слушать избранное|Redă favoritele
 Shuffle My Music|Перемешать мою музыку|Amestecă muzica mea
 Play Playlist|Слушать плейлист|Redă playlistul
+1 song|1 трек|1 piesă
+1 play|1 прослушивание|1 redare
+1 day|1 день|1 zi

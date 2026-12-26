@@ -1,6 +1,6 @@
 # Установка на iPhone с Windows 11
 
-Нужны iPhone с **iOS 26**, кабель и Apple ID. Пока сборка в CI не прошла, IPA не существует (см. [BUILD_GUIDE.md](BUILD_GUIDE.md)). Эти шаги ещё не проверялись на устройстве.
+Нужны iPhone с **iOS 26**, кабель и Apple ID. IPA собирает GitHub Actions (см. [BUILD_GUIDE.md](BUILD_GUIDE.md)). Эти шаги ещё не проверялись на устройстве.
 
 1. GitHub → Actions → успешный запуск → Artifacts → скачать `LUME-Music-unsigned-ipa` и распаковать.
 2. Установить [Sideloadly](https://sideloadly.io) и программы Apple, которые он просит на своём сайте (iTunes и iCloud).

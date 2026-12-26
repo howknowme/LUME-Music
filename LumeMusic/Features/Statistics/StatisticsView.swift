@@ -50,14 +50,14 @@ struct StatisticsView: View {
     }
 
     private func recap(_ stats: ListeningStats) -> some View {
-        let busiest = max(stats.byHour.max() ?? 0, 1)
-        var cards = [RecapCard(kicker: L("Minutes Listened"), value: "\(stats.minutes)", caption: Lf("%d plays", stats.plays),
-                               color: Color(hex: "5B3FD6"), bars: stats.byHour.map { Float($0 / busiest) })]
+        let busiest = max(stats.byWeekday.max() ?? 0, 1)
+        var cards = [RecapCard(kicker: L("Minutes Listened"), value: "\(stats.minutes)", caption: playCount(stats.plays),
+                               color: Color(hex: "5B3FD6"), bars: stats.byWeekday.map { Float($0 / busiest) })]
         if let top = stats.topTracks.first, let track = library.track(top.id) {
             cards.append(RecapCard(kicker: L("Your Top Track"), value: track.title, caption: track.displayArtist, color: Color(hex: "B83260")))
         }
         if let artist = stats.topArtists.first {
-            cards.append(RecapCard(kicker: L("Your Top Artist"), value: artist.name, caption: Lf("%d plays", artist.plays), color: Color(hex: "1C1C1E")))
+            cards.append(RecapCard(kicker: L("Your Top Artist"), value: artist.name, caption: playCount(artist.plays), color: Color(hex: "1C1C1E")))
         }
         return ScrollView(.horizontal) {
             HStack(spacing: 16) {
@@ -86,8 +86,8 @@ struct StatisticsView: View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
             tile(L("Hours"), String(format: "%.1f", stats.seconds / 3600))
             tile(L("Plays"), "\(stats.plays)")
-            tile(L("Current Streak"), Lf("%d days", stats.currentStreak))
-            tile(L("Longest Streak"), Lf("%d days", stats.longestStreak))
+            tile(L("Current Streak"), dayCount(stats.currentStreak))
+            tile(L("Longest Streak"), dayCount(stats.longestStreak))
         }
     }
 
@@ -147,7 +147,7 @@ struct RecapCard: View, Identifiable {
     let value: String
     let caption: String
     let color: Color
-    /// Listening by hour of the day, drawn like a waveform.
+    /// Listening by day of the week, drawn like a waveform.
     var bars: [Float] = []
     var id: String { kicker }
 

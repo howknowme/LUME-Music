@@ -55,7 +55,9 @@ struct NowPlayingView: View {
                     .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
                     .id(track.id)
                     .transition(.opacity)
-                LinearGradient(colors: [.black.opacity(0.45), .clear, .black.opacity(0.92)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(stops: [.init(color: .black.opacity(0.45), location: 0), .init(color: .clear, location: 0.3),
+                                       .init(color: .black.opacity(0.8), location: 0.62), .init(color: .black.opacity(0.96), location: 1)],
+                               startPoint: .top, endPoint: .bottom)
             }
             .animation(.easeInOut(duration: 0.6), value: track.id)
             .ignoresSafeArea()

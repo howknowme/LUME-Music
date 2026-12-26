@@ -72,7 +72,7 @@ struct PlaylistsView: View {
                 PlaylistCover(playlist: playlist, size: 56)
                 VStack(alignment: .leading) {
                     Text(playlist.name).font(.body.weight(.medium)).lineLimit(1)
-                    Text(Lf("%d songs", playlist.trackIDs.count)).font(.subheadline).foregroundStyle(Theme.secondaryText)
+                    Text(songCount(playlist.trackIDs.count)).font(.subheadline).foregroundStyle(Theme.secondaryText)
                 }
                 Spacer()
                 if playlist.isPinned { Image(systemName: "pin.fill").font(.caption).foregroundStyle(accent) }
@@ -119,7 +119,7 @@ struct PlaylistDetailView: View {
                 if !playlist.details.isEmpty {
                     Text(playlist.details).font(.subheadline).foregroundStyle(Theme.secondaryText).multilineTextAlignment(.center)
                 }
-                Text("\(Lf("%d songs", tracks.count)) · \(TimeText.format(tracks.reduce(0) { $0 + $1.duration }))")
+                Text("\(songCount(tracks.count)) · \(TimeText.format(tracks.reduce(0) { $0 + $1.duration }))")
                     .font(.caption).foregroundStyle(Theme.secondaryText)
                 PlayShuffleButtons(play: { player.play(tracks) }, shuffle: { player.play(tracks, shuffle: true) })
                     .disabled(tracks.isEmpty)

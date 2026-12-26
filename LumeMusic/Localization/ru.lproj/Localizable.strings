@@ -3,6 +3,9 @@
 "%d plays" = "%d прослушиваний";
 "%d s" = "%d с";
 "%d songs" = "Треков: %d";
+"1 day" = "1 день";
+"1 play" = "1 прослушивание";
+"1 song" = "1 трек";
 "A direct link to an audio file or ZIP that you have the right to download." = "Прямая ссылка на аудиофайл или ZIP, который вы имеете право скачать.";
 "Accent Color" = "Акцентный цвет";
 "Access Code" = "Код доступа";

@@ -20,3 +20,8 @@ enum Localizer {
 
 func L(_ key: String) -> String { Localizer.bundle.localizedString(forKey: key, value: key, table: nil) }
 func Lf(_ key: String, _ args: CVarArg...) -> String { String(format: L(key), locale: Localizer.locale, arguments: args) }
+
+// English and Romanian need their own word for one.
+func songCount(_ n: Int) -> String { n == 1 ? L("1 song") : Lf("%d songs", n) }
+func playCount(_ n: Int) -> String { n == 1 ? L("1 play") : Lf("%d plays", n) }
+func dayCount(_ n: Int) -> String { n == 1 ? L("1 day") : Lf("%d days", n) }
