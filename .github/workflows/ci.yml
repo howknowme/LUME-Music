@@ -52,7 +52,7 @@ jobs:
             -resultBundlePath build/Tests.xcresult -parallel-testing-enabled NO 2>&1 | tee build.log | grep -E "error:|warning: .*LumeMusic|Test Case|Test Suite|\*\*" || { tail -80 build.log; exit 1; }
       - name: Report results
         if: always()
-        run: test -f build.log && python3 scripts/ci_report.py build.log || true
+        run: rm -f Documentation/ci-report.txt; mkdir -p Documentation; test -f build.log && python3 scripts/ci_report.py build.log Documentation/ci-report.txt || true
       - name: Export screenshots
         if: always()
         run: |
@@ -60,6 +60,7 @@ jobs:
           xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/attachments
           python3 scripts/export_screenshots.py
       - name: Build unsigned IPA for sideloading
+        if: success() || failure()  # a failed simulator test must not withhold the IPA
         run: |
           set -o pipefail
           xcodebuild build -project LumeMusic.xcodeproj -scheme LumeMusic -configuration Release -sdk iphoneos \
@@ -74,7 +75,7 @@ jobs:
           echo "::notice title=IPA::$(du -h build/LUME-Music-unsigned.ipa | cut -f1) unsigned IPA built"
       - name: Report device build errors
         if: failure()
-        run: test -f ipa.log && python3 scripts/ci_report.py ipa.log || true
+        run: test -f ipa.log && python3 scripts/ci_report.py ipa.log Documentation/ci-report.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,11 +89,11 @@ jobs:
           path: Documentation/screenshots
           if-no-files-found: ignore
       - name: Commit screenshots and project back to the branch
-        if: always() && github.ref != 'refs/heads/main'
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in Documentation/screenshots LumeMusic.xcodeproj LumeMusic/Info.plist LumeMusic/LumeMusic.entitlements LumeWidgets/Info.plist LumeWidgets/LumeWidgets.entitlements; do
+          for path in Documentation/screenshots Documentation/ci-report.txt LumeMusic.xcodeproj LumeMusic/Info.plist LumeMusic/LumeMusic.entitlements LumeWidgets/Info.plist LumeWidgets/LumeWidgets.entitlements; do
             test -e "$path" && git add -A "$path"
           done
           git diff --cached --quiet && exit 0

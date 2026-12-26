@@ -29,10 +29,10 @@ final class LibraryStore {
     init(inMemory: Bool = false) {
         let schema = Schema([Track.self, Playlist.self, PlayEvent.self])
         do {
-            container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory))
+            container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory, groupContainer: .none))
         } catch {
             // The database is never deleted automatically: keep it for recovery and use a new one.
-            let fallback = ModelConfiguration("recovery", schema: schema)
+            let fallback = ModelConfiguration("recovery", schema: schema, groupContainer: .none)
             container = try! ModelContainer(for: schema, configurations: fallback)
         }
         reload()

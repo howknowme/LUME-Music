@@ -232,8 +232,11 @@ final class PlaybackEngine {
         tokenCounter += 1
         d.token = tokenCounter
         d.node.scheduleSegment(file, startingFrame: start, frameCount: AVAudioFrameCount(file.length - start), at: nil,
-                               completionCallbackType: .dataPlayedBack, completionHandler: completion(token: tokenCounter))
+                               completionCallbackType: completionType, completionHandler: completion(token: tokenCounter))
     }
+
+    /// Offline there is no speaker to "play back" on, so rendering is the end of a file.
+    private var completionType: AVAudioPlayerNodeCompletionCallbackType { offline ? .dataRendered : .dataPlayedBack }
 
     /// Completion handlers arrive on an audio thread, so they only hop to the main actor.
     private nonisolated func completion(token: Int) -> @Sendable (AVAudioPlayerNodeCompletionCallbackType) -> Void {
@@ -304,7 +307,7 @@ final class PlaybackEngine {
             // The node applies one volume to both files; it switches at the boundary.
             tokenCounter += 1
             deck.queued = (next, nextFile, tokenCounter)
-            deck.node.scheduleFile(nextFile, at: nil, completionCallbackType: .dataPlayedBack,
+            deck.node.scheduleFile(nextFile, at: nil, completionCallbackType: completionType,
                                    completionHandler: completion(token: tokenCounter))
         case .crossfade(let seconds):
             guard remaining <= seconds else { return }
